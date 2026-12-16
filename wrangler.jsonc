@@ -5,6 +5,9 @@
   "observability": {
     "enabled": true
   },
+  "build": {
+    "command": "node scripts/build-site.mjs"
+  },
   "assets": {
     "directory": "./dist"
   },
