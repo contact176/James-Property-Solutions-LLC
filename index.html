@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<script src="/assets/instant-quote.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -185,21 +186,26 @@
       <dl class="price-list">
         <div>
           <dt>Single item</dt>
-          <dd class="price">From $75</dd>
-          <dd>One bulky item, priced from your photo.</dd>
+          <dd class="price">$75</dd>
+          <dd>One bulky item, like a couch, chair or dresser.</dd>
+        </div>
+        <div>
+          <dt>Half truckload</dt>
+          <dd class="price">$175</dd>
+          <dd>Half of a 6-foot pickup bed. A quarter load is $110.</dd>
         </div>
         <div>
           <dt>Full truckload</dt>
           <dd class="price">$300</dd>
-          <dd>A full 6-foot pickup-truck bed. Smaller loads cost less.</dd>
+          <dd>A full 6-foot pickup bed. Three quarters is $240.</dd>
         </div>
         <div>
-          <dt>Whole-home cleanout</dt>
+          <dt>Bigger cleanouts</dt>
           <dd class="price">Priced per job</dd>
-          <dd>Estate, rental turnover, and vacant property cleanouts, priced from photos or a walk-through.</dd>
+          <dd>More than two truckloads, estates and rental turnovers, priced from photos or a walk-through.</dd>
         </div>
       </dl>
-      <p class="price-note">The final price depends on volume, weight, stairs, and disposal, and Patrick confirms it before work starts. See <a href="/pricing-faq">how pricing works</a> and the <a href="/pricing-faq#terms">cancellation and payment terms</a>.</p>
+      <p class="price-note">Fridges, freezers and AC units add $35 each, tires $10, mattresses $15 and TVs $20 for disposal. Heavy material like concrete is priced by weight. Patrick confirms the price before work starts. See the <a href="/pricing-faq#prices">full price list</a> and the <a href="/pricing-faq#terms">cancellation and payment terms</a>.</p>
     </div>
   </section>
 
@@ -224,21 +230,66 @@
 
   <section class="section quote-band" id="quote">
     <div class="wrap">
-      <h2>Send Patrick photos for a price</h2>
-      <p class="section-intro">Patrick reviews every request himself and usually replies within 30 to 60 minutes. You get a price before anything is scheduled.</p>
-      <div class="quote-options">
-        <a class="btn btn-primary" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="quote-text">Text Photos to (463) 324-9549</a>
-        <a class="btn btn-outline" href="mailto:contact@jamespropertysolution.com?subject=Junk%20removal%20quote%20request&amp;body=Name%3A%0D%0AZIP%20code%3A%0D%0AWhat%20needs%20to%20go%3A%0D%0AWhere%20it%20is%20(stairs%2C%20basement%2C%20garage)%3A%0D%0AWhen%20you%20need%20it%20gone%3A%0D%0A%0D%0APlease%20attach%20your%20photos%20to%20this%20email." data-placement="quote-email">Email Photos</a>
+      <h2>Get a price from your photos</h2>
+      <p class="section-intro">Add a few photos and get an estimate in about a minute. Patrick confirms the exact price by text before anything is scheduled.</p>
+      <form class="quote-form" id="quote-form" data-sitekey="__TURNSTILE_SITEKEY__" novalidate hidden>
+        <div class="field">
+          <label for="q-photos">Photos of everything that needs to go</label>
+          <input id="q-photos" name="photos" type="file" accept="image/*" multiple required aria-describedby="q-photos-help q-photos-error">
+          <p class="help" id="q-photos-help">Up to 4 photos. Stand back so the whole pile is in the picture.</p>
+          <div class="photo-previews" id="q-previews"></div>
+          <p class="error" id="q-photos-error" hidden></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="q-name">Your name</label>
+            <input id="q-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="q-name-error">
+            <p class="error" id="q-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="q-phone">Mobile number</label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required aria-describedby="q-phone-error">
+            <p class="error" id="q-phone-error" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-address">Pickup address</label>
+          <input id="q-address" name="address" autocomplete="street-address" maxlength="200" required aria-describedby="q-address-error">
+          <p class="error" id="q-address-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="q-description">Anything Patrick should know? <span class="optional">(optional)</span></label>
+          <textarea id="q-description" name="description" rows="3" maxlength="1000" placeholder="For example: in the basement, 12 more bags not shown, need it gone by Friday"></textarea>
+        </div>
+        <fieldset class="field extras">
+          <legend>Do any of these need to go? <span class="optional">They have disposal fees.</span></legend>
+          <label class="extra"><span>Fridge, freezer, AC or dehumidifier <small>$35 each</small></span><input name="extra_refrigerant" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="How many fridges, freezers, air conditioners or dehumidifiers"></label>
+          <label class="extra"><span>Tires <small>$10 each</small></span><input name="extra_tire" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="How many tires"></label>
+          <label class="extra"><span>Mattresses or box springs <small>$15 each</small></span><input name="extra_mattress" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="How many mattresses or box springs"></label>
+          <label class="extra"><span>TVs or computer monitors <small>$20 each</small></span><input name="extra_screen" type="number" inputmode="numeric" min="0" max="20" value="0" aria-label="How many TVs or monitors"></label>
+          <label class="check"><input name="heavy" type="checkbox" value="yes"> Concrete, dirt, brick, shingles, a piano, hot tub or safe (priced by weight)</label>
+        </fieldset>
+        <label class="check consent"><input name="consent" type="checkbox" value="yes" required aria-describedby="q-consent-error"> Patrick can text or call me about this request.</label>
+        <p class="error" id="q-consent-error" hidden></p>
+        <div class="turnstile" id="q-turnstile"></div>
+        <p class="error form-error" id="q-form-error" role="alert" hidden></p>
+        <button class="btn btn-primary" id="q-submit" type="submit">Get my price</button>
+        <p class="help">No hazardous chemicals, fuel, wet paint or medical waste. <a href="/pricing-faq#prices">Full price list</a></p>
+      </form>
+      <div class="quote-result" id="quote-result" tabindex="-1" aria-live="polite" hidden></div>
+      <div class="quote-options" id="quote-options">
+        <p class="quote-alt">Rather text or call? Patrick usually replies within 30 to 60 minutes.</p>
+        <a class="btn btn-outline" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="quote-text">Text Photos to (463) 324-9549</a>
         <a class="btn btn-outline" href="tel:+14633249549" data-placement="quote-call">Call (463) 324-9549</a>
+        <a class="btn btn-outline" href="mailto:contact@jamespropertysolution.com?subject=Junk%20removal%20quote%20request&amp;body=Name%3A%0D%0AZIP%20code%3A%0D%0AWhat%20needs%20to%20go%3A%0D%0AWhere%20it%20is%20(stairs%2C%20basement%2C%20garage)%3A%0D%0AWhen%20you%20need%20it%20gone%3A%0D%0A%0D%0APlease%20attach%20your%20photos%20to%20this%20email." data-placement="quote-email">Email Photos</a>
       </div>
       <div class="quote-grid">
         <div class="quote-col">
-          <h3>What to include</h3>
+          <h3>How the price works</h3>
           <ul class="checklist">
-            <li>Photos of everything that needs to go</li>
-            <li>Your ZIP code</li>
-            <li>Where the items are &mdash; stairs, basement, garage, or a long carry</li>
-            <li>When you need it gone</li>
+            <li>You pay for the space your items take in Patrick&rsquo;s truck, from $75 for one item to $300 for a full 6-foot pickup bed</li>
+            <li>No extra charge for stairs or carrying</li>
+            <li>Patrick confirms the price by text before he schedules, never at your door</li>
           </ul>
         </div>
         <div class="quote-col">
@@ -251,7 +302,7 @@
           <p class="note"><a href="/pricing-faq#terms">Full pricing and terms</a></p>
         </div>
       </div>
-      <p class="quote-note">Your photos and details are used only to quote, complete, and keep records of your job. <a href="/privacy">Privacy policy</a></p>
+      <p class="quote-note">Your photos and details are used only to quote, complete, and keep records of your job. Photos are checked by an AI service to estimate the price. <a href="/privacy">Privacy policy</a></p>
     </div>
   </section>
 

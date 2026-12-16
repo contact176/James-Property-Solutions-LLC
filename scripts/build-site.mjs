@@ -1,23 +1,34 @@
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { contentPages, renderContentPage, renderNotFoundPage } from './content-pages.mjs';
 
 const root = new URL('../', import.meta.url);
-const output = new URL('dist/', root);
+// Tests may build into a separate folder with a separate config so they never touch dist/.
+const output = process.env.JPS_OUT_DIR ? pathToFileURL(process.env.JPS_OUT_DIR.replace(/[\\/]?$/, '/')) : new URL('dist/', root);
 await mkdir(new URL('assets/', output), { recursive: true });
 
 // Every public file is listed here once; the same list becomes the .assetsignore allowlist,
 // which also keeps stale files from an earlier build out of a deploy.
-// assets/quote-form.js is intentionally not published: the online quote form is paused
-// until the quote Worker is updated (see docs/quote-flow.md).
 const copied = [
-  'index.html', 'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
-  'assets/site.css', 'assets/site.js',
+  'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
+  'assets/site.css', 'assets/site.js', 'assets/instant-quote.js',
   'assets/hero-800.webp', 'assets/hero-1200.webp', 'assets/hero-1448.webp',
   'assets/favicon.svg', 'assets/apple-touch-icon.png', 'assets/logo-512.png', 'assets/og-image.jpg',
 ];
 for (const file of copied) await copyFile(new URL(file, root), new URL(file, output));
 
+// The Turnstile site key is public. Without one the quote form stays hidden (text/call/email only).
+const config = JSON.parse(await readFile(process.env.JPS_SITE_CONFIG ? pathToFileURL(process.env.JPS_SITE_CONFIG) : new URL('site.config.json', root), 'utf8'));
+// For local testing only, JPS_DEV_SITEKEY may name one of Cloudflare's documented always-pass/fail test keys.
+const testKeys = ['1x00000000000000000000AA', '2x00000000000000000000AB', '3x00000000000000000000FF'];
+const devKey = process.env.JPS_DEV_SITEKEY || '';
+if (devKey && !testKeys.includes(devKey)) throw new Error('JPS_DEV_SITEKEY must be a Cloudflare Turnstile test key');
+const sitekey = devKey || String(config.turnstileSitekey || '');
+if (sitekey && !devKey && !/^0x[0-9A-Za-z_-]{16,40}$/.test(sitekey)) throw new Error('site.config.json turnstileSitekey is not a Turnstile site key');
+const homepage = (await readFile(new URL('index.html', root), 'utf8')).replace('data-sitekey="__TURNSTILE_SITEKEY__"', `data-sitekey="${sitekey || '__TURNSTILE_SITEKEY__'}"`);
+
 const generated = {
+  'index.html': homepage,
   ...Object.fromEntries(contentPages.map(page => [`${page.slug}.html`, renderContentPage(page)])),
   '404.html': renderNotFoundPage(),
   _redirects: [
@@ -39,7 +50,7 @@ const generated = {
     '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()',
     '  X-Frame-Options: DENY',
     '  Strict-Transport-Security: max-age=86400',
-    "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     '/assets/*',
     '  Cache-Control: public, max-age=86400',
     '',

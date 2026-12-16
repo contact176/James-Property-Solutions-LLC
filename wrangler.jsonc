@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "james-property-solutions-llc",
+  "main": "src/worker.mjs",
   "compatibility_date": "2026-06-19",
   "observability": {
     "enabled": true
@@ -10,9 +11,28 @@
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the quote API runs code; every page is served straight from dist/.
+    "run_worker_first": ["/api/*"]
   },
   "compatibility_flags": [
     "nodejs_compat"
-  ]
+  ],
+  // Shared with the owner admin, so instant quotes appear there.
+  "d1_databases": [
+    { "binding": "QUOTES_DB", "database_name": "jps-quotes", "database_id": "ded95e81-5c72-4868-a8b3-9a1ef9f5a822" }
+  ],
+  "r2_buckets": [
+    { "binding": "QUOTE_IMAGES", "bucket_name": "jps-quote-images" }
+  ],
+  "ai": { "binding": "AI" },
+  // Owner alerts can only go to Patrick's verified Email Routing address.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "contact@jamespropertysolution.com" }
+  ],
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "jamespropertysolution.com,www.jamespropertysolution.com"
+  }
+  // Secrets (set with `wrangler secret put`, never committed): TURNSTILE_SECRET_KEY, RATE_LIMIT_KEY.
 }
