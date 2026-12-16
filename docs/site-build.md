@@ -56,3 +56,15 @@ already sends HSTS, keep only one source.
 
 Not done in this phase: the `www` → apex redirect (a Cloudflare rule; needs owner
 approval) and a before/after Lighthouse run (run PageSpeed Insights on the live site).
+
+## Deployed 2026-12-16
+
+`wrangler deploy` from Git commit `6ee70a1` (branch `design-audit`, which contains the Phase 1,
+3 and 4 commits) created version `ef30f774-2825-406e-addd-199c76652ee2`. Rollback target:
+`68112422-3f73-43f7-94ee-55e12a6a4d43` (`wrangler rollback 68112422-3f73-43f7-94ee-55e12a6a4d43
+--name james-property-solutions-llc`). Live checks on apex and `www` passed: six content pages and
+`/` 200, seven city URLs 301, `/assets/quote-form.js`, `/leads.html` and an unknown URL 404 with the
+branded page, headers present. Live HTML matched `dist/` except Cloudflare's injected bot-challenge
+inline script. That script carries a per-request token, so a hash cannot allow it: do not switch
+the CSP to enforcing until it is handled (for example a nonce-capable setup or turning off
+Cloudflare JavaScript detections). The branches are not pushed; GitHub `main` is still `098e564`.
