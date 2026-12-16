@@ -68,3 +68,8 @@ branded page, headers present. Live HTML matched `dist/` except Cloudflare's inj
 inline script. That script carries a per-request token, so a hash cannot allow it: do not switch
 the CSP to enforcing until it is handled (for example a nonce-capable setup or turning off
 Cloudflare JavaScript detections). The branches are not pushed; GitHub `main` is still `098e564`.
+
+### 2026-12-16 price update
+`wrangler deploy` of commit `89586b9` (full truckload $300) produced version
+`99a08913-e7f9-4e84-bbb6-caa8b82899c1`; rollback target `ef30f774-2825-406e-addd-199c76652ee2`.
+Apex and www routes, redirects, 404s and the new price were verified live.
