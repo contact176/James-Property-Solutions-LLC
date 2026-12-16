@@ -64,7 +64,7 @@ export const contentPages = [
       { heading: 'What we collect', paragraphs: ['When you text, call, or email Patrick, or use the online quote form, we receive what you send: your name, phone number, email address, service address or ZIP code, a description of the job, and any photos.', 'The online form shrinks your photos on your own device before sending them, which also removes the location and camera details stored inside the photo. A Cloudflare spam check (Turnstile) runs on the form.', 'Like most websites, this site is delivered through Cloudflare, which processes technical information such as IP addresses to deliver the site and protect it from abuse.'] },
       { heading: 'How we use it', paragraphs: ['Photos sent through the online form are reviewed by an AI service (Cloudflare Workers AI) only to estimate the price; Patrick then reviews them himself.', 'We use your information to prepare your quote, schedule and complete your job, contact you about that job, and keep records of the work. We do not sell your information, and we do not send you marketing messages unless you ask for them.'] },
       { heading: 'Where it is kept and who can see it', paragraphs: ['Your messages and photos are received on Patrick\'s business phone and email; online form requests are stored in Cloudflare\'s database and file storage. Customer records, including photos, names, addresses, phone numbers, and job descriptions, are kept together in a separate private storage location used only for job records. Only Patrick has access to these records. Phone carriers, email providers, and the storage provider handle the data only to deliver and store it.'] },
-      { heading: 'Asking for deletion', paragraphs: ['You can ask Patrick to delete your photos and details at any time by texting or calling (463) 324-9549 or emailing contact@jamespropertysolution.com.', 'If you never booked a job, everything you sent is deleted. If Patrick completed a job for you, your photos and job description are deleted, and only the basic record needed for business and tax purposes is kept: your name, the service address, the job date, and the amount paid.'] },
+      { heading: 'Asking for deletion', paragraphs: ['You can ask Patrick to delete your photos and details at any time by texting or calling (463) 465-6704 or emailing contact@jamespropertysolution.com.', 'If you never booked a job, everything you sent is deleted. If Patrick completed a job for you, your photos and job description are deleted, and only the basic record needed for business and tax purposes is kept: your name, the service address, the job date, and the amount paid.'] },
       { heading: 'Changes to this policy', paragraphs: ['If this policy changes, the updated version will be posted on this page with a new date. Last updated: December 2026.'] },
     ],
   },
@@ -114,7 +114,7 @@ const quoteAside = `<aside class="page-cta" aria-labelledby="ask-patrick">
   <h2 id="ask-patrick">Ask Patrick for a price</h2>
   <p>Send photos, your ZIP code, and access details. Patrick usually replies within 30 to 60 minutes and confirms the scope, price, and timing before work begins.</p>
   <div class="quote-options">
-    <a class="btn btn-primary" href="sms:+14633249549" data-placement="page-cta-text">Text (463) 324-9549</a>
+    <a class="btn btn-primary" href="sms:+14634656704" data-placement="page-cta-text">Text (463) 465-6704</a>
     <a class="btn btn-outline" href="${tel}" data-placement="page-cta-call">Call Patrick</a>
     <a class="btn btn-outline" href="mailto:${email}?subject=Junk%20removal%20quote%20request" data-placement="page-cta-email">Email photos</a>
   </div>
@@ -165,7 +165,7 @@ export function renderNotFoundPage() {
 <p class="lead">The link may be old or mistyped. You can still get a price: text Patrick a photo of what needs to go.</p>
 <div class="quote-options">
   <a class="btn btn-primary" href="${smsQuote}" data-placement="404-text">Text a Photo for a Price</a>
-  <a class="btn btn-outline" href="${tel}" data-placement="404-call">Call (463) 324-9549</a>
+  <a class="btn btn-outline" href="${tel}" data-placement="404-call">Call (463) 465-6704</a>
 </div>
 <section class="content-section">
   <h2>Popular pages</h2>

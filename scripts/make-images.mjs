@@ -41,7 +41,7 @@ const overlay = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="63
     <text x="72" y="294" font-size="66" font-weight="800">Indianapolis, priced</text>
     <text x="72" y="370" font-size="66" font-weight="800">from a photo.</text>
     <text x="72" y="470" font-size="32" font-weight="600" fill="#E6EEF2">Owner-operated · Veteran-owned</text>
-    <text x="72" y="540" font-size="38" font-weight="800">Text (463) 324-9549</text>
+    <text x="72" y="540" font-size="38" font-weight="800">Text (463) 465-6704</text>
   </g>
 </svg>`;
 await sharp(hero).rotate().resize(1200, 630, { fit: 'cover', position: 'right' })

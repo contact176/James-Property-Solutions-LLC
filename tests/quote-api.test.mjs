@@ -158,7 +158,7 @@ test('cross-site posts, GETs, failed spam checks and missing config are refused'
   delete bare.TURNSTILE_SECRET_KEY;
   const r = await run(bare, post(form()));
   assert.equal(r.res.status, 503);
-  assert.match(r.body.error, /Text photos to \(463\) 324-9549/);
+  assert.match(r.body.error, /Text photos to \(463\) 465-6704/);
 });
 
 test('more than 5 requests an hour from one address are throttled', async () => {

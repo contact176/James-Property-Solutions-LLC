@@ -55,7 +55,7 @@ test('form fields are labelled and the script is published', async () => {
   assert.match(html, /<form class="quote-form" id="quote-form" data-sitekey="[^"]+" novalidate hidden>/);
   assert.match(html, /name="consent" type="checkbox" value="yes" required/);
   assert.match(html, /<script src="\/assets\/instant-quote\.js" defer><\/script>/);
-  assert.match(html, /href="sms:\+14633249549/, 'text option stays available');
+  assert.match(html, /href="sms:\+14634656704/, 'text option stays available');
   const ignore = await read('dist/.assetsignore');
   assert.match(ignore, /!\/assets\/instant-quote\.js/);
   assert.doesNotMatch(ignore, /quote-form\.js/);
@@ -133,7 +133,7 @@ test('browser script: results render as text with a prefilled booking text', asy
   assert.match(text, /Your estimate\$175–\$240/);
   assert.match(text, /<img src=x onerror=1>/, 'markup is shown as text, not parsed');
   const book = box.children.find((c) => c.className === 'quote-actions').children[0];
-  assert.equal(book.attrs.href, 'sms:+14633249549?&body=' + encodeURIComponent("Hi Patrick, I'd like to book quote ABCD1234 ($175–$240)."));
+  assert.equal(book.attrs.href, 'sms:+14634656704?&body=' + encodeURIComponent("Hi Patrick, I'd like to book quote ABCD1234 ($175–$240)."));
   window.JPSQuote.renderResult(box, { status: 'review', ref: 'ABCD1234', message: 'Heavy material is priced by weight.', sms: 'Hi' });
   assert.match(box.textContent, /Patrick will price this one himself/);
   assert.doesNotMatch(box.textContent, /\$175/);

@@ -45,7 +45,7 @@ test('404 page is branded, not indexed, and enabled in wrangler.jsonc', async ()
   const notFound = await read('404.html');
   assert.match(notFound, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(notFound, /rel="canonical"/);
-  assert.match(notFound, /href="sms:\+14633249549/);
+  assert.match(notFound, /href="sms:\+14634656704/);
   const config = await readFile(new URL('wrangler.jsonc', site), 'utf8');
   assert.match(config, /"not_found_handling": "404-page"/);
 });

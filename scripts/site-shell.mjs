@@ -3,9 +3,9 @@
 // these blocks drifts from what these functions produce for { home: true }.
 
 export const origin = 'https://jamespropertysolution.com';
-export const phoneDisplay = '(463) 324-9549';
-export const tel = 'tel:+14633249549';
-export const smsQuote = 'sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A';
+export const phoneDisplay = '(463) 465-6704';
+export const tel = 'tel:+14634656704';
+export const smsQuote = 'sms:+14634656704?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A';
 export const email = 'contact@jamespropertysolution.com';
 
 // Tags shared by every page's <head>, after the page-specific title, description and canonical.
@@ -16,7 +16,7 @@ export const headAssets = `<meta name="theme-color" content="#0A1A26">
 <meta property="og:image" content="${origin}/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="James Property Solutions LLC: Junk removal in Indianapolis, priced from a photo. Text (463) 324-9549.">
+<meta property="og:image:alt" content="James Property Solutions LLC: Junk removal in Indianapolis, priced from a photo. Text (463) 465-6704.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>`;
@@ -84,7 +84,7 @@ export function siteFooter() {
     <div>
       <strong>Reach Patrick directly</strong>
       <a href="${tel}" data-placement="footer-contact-phone">${phoneDisplay}</a>
-      <a href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote." data-placement="footer-contact-text">Text for a Quote</a>
+      <a href="sms:+14634656704?body=Hi%20Patrick%2C%20I%20need%20a%20quote." data-placement="footer-contact-text">Text for a Quote</a>
       <a href="mailto:${email}" data-placement="footer-contact-email">${email}</a>
       <a href="/pricing-faq#terms">Pricing &amp; terms</a>
       <a href="/privacy">Privacy policy</a>

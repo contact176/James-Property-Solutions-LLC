@@ -4,7 +4,7 @@
   'use strict';
   var MAX_PHOTOS = 4;
   var MAX_EDGE = 1280;
-  var PHONE = '+14633249549';
+  var PHONE = '+14634656704';
 
   function el(tag, attrs, children) {
     var node = document.createElement(tag);
@@ -56,7 +56,7 @@
       children.push(el('p', { text: 'Most jobs land in this range. Patrick looks at your photos and texts you the exact price before he schedules, never at your door.' }));
       children.push(el('div', { className: 'quote-actions' }, [
         el('a', { className: 'btn btn-primary', href: smsLink(result.sms), 'data-placement': 'quote-book', text: 'Text Patrick to book' }),
-        el('a', { className: 'btn btn-outline', href: 'tel:' + PHONE, 'data-placement': 'quote-result-call', text: 'Call (463) 324-9549' })
+        el('a', { className: 'btn btn-outline', href: 'tel:' + PHONE, 'data-placement': 'quote-result-call', text: 'Call (463) 465-6704' })
       ]));
     } else {
       children.push(el('h3', { text: 'Patrick will price this one himself' }));
@@ -189,7 +189,7 @@
           track('quote_result', { status: out.json.status });
         })
         .catch(function (error) {
-          formError.textContent = (error && error.message ? error.message : 'Something went wrong.') + ' You can also text photos to (463) 324-9549.';
+          formError.textContent = (error && error.message ? error.message : 'Something went wrong.') + ' You can also text photos to (463) 465-6704.';
           formError.hidden = false;
           token = '';
           if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);

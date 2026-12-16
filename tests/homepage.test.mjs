@@ -22,12 +22,12 @@ test('phone menu is a labelled, collapsed toggle with its own navigation', () =>
   assert.match(html, /<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">/);
   assert.match(html, /<nav id="mobile-menu" class="wrap mobile-menu" aria-label="Mobile navigation" hidden>/);
   const menu = html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)[0];
-  for (const href of ['#services', '/pricing-faq', '#area', '#quote', 'tel:+14633249549']) assert.ok(menu.includes(`href="${href}"`), href);
+  for (const href of ['#services', '/pricing-faq', '#area', '#quote', 'tel:+14634656704']) assert.ok(menu.includes(`href="${href}"`), href);
   assert.match(css, /\.mobile-menu\[hidden\] \{ display: none; \}/);
 });
 
 test('desktop header shows the phone number; skip link targets main content', () => {
-  assert.match(html, /<a class="nav-phone" href="tel:\+14633249549"[^>]*>\(463\) 324-9549<\/a>/);
+  assert.match(html, /<a class="nav-phone" href="tel:\+14634656704"[^>]*>\(463\) 465-6704<\/a>/);
   assert.match(html, /<a class="skip-link" href="#main">/);
   assert.match(html, /<main id="main">/);
   assert.match(css, /a:focus-visible, button:focus-visible, summary:focus-visible \{ outline: 3px solid/);

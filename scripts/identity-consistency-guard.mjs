@@ -8,8 +8,8 @@ const LOCAL_ONLY_MODE =
 
 const EXPECTED = {
   businessName: "James Property Solutions LLC",
-  visiblePhone: "(463) 324-9549",
-  canonicalPhone: "+14633249549",
+  visiblePhone: "(463) 465-6704",
+  canonicalPhone: "+14634656704",
   mailto: "contact@jamespropertysolution.com",
   urls: [
     "https://jamespropertysolution.com/",

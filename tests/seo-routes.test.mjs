@@ -19,7 +19,7 @@ test('built pages have distinct canonical URLs and appear in the sitemap', async
     const html = await readFile(new URL(`${slug}.html`, dist), 'utf8');
     assert.match(html, new RegExp(`<link rel="canonical" href="https://jamespropertysolution\\.com/${slug}">`));
     assert.match(html, /<h1>[^<]+<\/h1>/);
-    assert.ok(html.includes('href="sms:+14633249549"'));
+    assert.ok(html.includes('href="sms:+14634656704"'));
     assert.ok(home.includes(`href="/${slug}"`));
     assert.ok(sitemap.includes(`<loc>https://jamespropertysolution.com/${slug}</loc>`));
   }

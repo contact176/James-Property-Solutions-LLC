@@ -12,8 +12,8 @@ export const LIMITS = Object.freeze({
 });
 const OWNER_EMAIL = 'contact@jamespropertysolution.com';
 const ADMIN_URL = 'https://jps-quote-worker-turnstile-staging.contact-f52.workers.dev/admin';
-const PHONE_DISPLAY = '(463) 324-9549';
-const PHONE_SMS = '+14633249549';
+const PHONE_DISPLAY = '(463) 465-6704';
+const PHONE_SMS = '+14634656704';
 
 const API_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
