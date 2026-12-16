@@ -1,6 +1,6 @@
 import { origin, headAssets, siteHeader, siteFooter, smsQuote, tel, email } from './site-shell.mjs';
 
-const servicePrice = 'Single items start at $75 and full loads at $400. Patrick confirms your exact price from your photos before anything is scheduled.';
+const servicePrice = 'Single items start at $75 and a full 6-foot pickup-truck load is $300. Patrick confirms your exact price from your photos before anything is scheduled.';
 
 export const contentPages = [
   {
