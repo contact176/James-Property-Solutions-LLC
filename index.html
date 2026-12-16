@@ -45,7 +45,9 @@
     { "@type": "Question", "name": "Do you offer same-day junk hauling in Indianapolis?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, depending on route timing — text photos and your ZIP code and Patrick will confirm if same-day fits." } },
     { "@type": "Question", "name": "How do I get furniture removed in Indianapolis?", "acceptedAnswer": { "@type": "Answer", "text": "Text photos of the furniture, your ZIP code, and access notes — Patrick sends quote expectations before scheduling." } },
     { "@type": "Question", "name": "What can change junk hauling pricing?", "acceptedAnswer": { "@type": "Answer", "text": "Volume, weight, stairs, long carries, and disposal conditions — the quote reflects these before work starts." } },
-    { "@type": "Question", "name": "Are there items you cannot haul?", "acceptedAnswer": { "@type": "Answer", "text": "Hazardous chemicals, fuel, wet paint, medical waste, and unsafe materials are excluded from every job." } }
+    { "@type": "Question", "name": "Are there items you cannot haul?", "acceptedAnswer": { "@type": "Answer", "text": "Hazardous chemicals, fuel, wet paint, medical waste, and unsafe materials are excluded from every job." } },
+    { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "Cash, check, card, Venmo, Zelle, or Cash App. Payment is due when the job is done, unless you and Patrick agree on something different ahead of time." } },
+    { "@type": "Question", "name": "Can I cancel or reschedule?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free up to 24 hours before your scheduled time window. A flat $50 fee applies only if you cancel within 24 hours or Patrick cannot get access to the items when he arrives. There are no other cancellation charges." } }
   ]
 }
 </script>
@@ -335,8 +337,17 @@ a { color: inherit; text-decoration: none; }
   display: flex; justify-content: space-between;
   gap: 10px; flex-wrap: wrap; color: rgba(255,255,255,0.42);
 }
+/* ── Get a price ──────────────────────────────────────── */
+.quote-options { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-outline { background: var(--white); color: var(--midnight); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--marine); }
+.quote-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.quote-grid a, .quote-note a { text-decoration: underline; color: var(--teal); }
+.quote-note { margin-top: 16px; font-size: 0.9rem; color: var(--slate); }
 .mobile-sticky { display: none; }
 @media (max-width: 980px) {
+  .quote-grid { grid-template-columns: 1fr; }
+  .quote-options .btn { width: 100%; }
   body { padding-bottom: 76px; }
   .wrap { width: min(100% - 28px, 1140px); }
   .nav-links, .nav-cta { display: none; }
@@ -385,7 +396,7 @@ a { color: inherit; text-decoration: none; }
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#services">Services</a>
-      <a href="#quote">Instant Quote</a>
+      <a href="#quote">Get a Price</a>
       <a href="#area">Service Area</a>
     </nav>
     <a class="btn btn-primary nav-cta" href="tel:+14633249549" data-placement="header-nav">Call Patrick</a>
@@ -399,7 +410,7 @@ a { color: inherit; text-decoration: none; }
       <p class="hero-sub">One-man junk hauling operation. Patrick answers calls and texts directly, confirms scope before anything starts, and handles the job personally.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="hero-primary">Text Photos for a Quote</a>
-        <a class="btn" href="#quote" style="background:var(--white);color:var(--midnight)" data-placement="hero-online-quote">Get an Online Quote</a>
+        <a class="btn" href="#quote" style="background:var(--white);color:var(--midnight)" data-placement="hero-send-options">More Ways to Send Photos</a>
       </div>
       <p class="hero-trust">Veteran-owned</p>
     </div>
@@ -451,7 +462,7 @@ a { color: inherit; text-decoration: none; }
         <article class="step">
           <span>1</span>
           <h3>Send photos</h3>
-          <p>Photos, ZIP code, and access notes. Patrick responds directly &mdash; typically within a few hours during the day.</p>
+          <p>Photos, ZIP code, and access notes. Patrick responds directly &mdash; usually within 30 to 60 minutes.</p>
         </article>
         <article class="step">
           <span>2</span>
@@ -495,30 +506,35 @@ a { color: inherit; text-decoration: none; }
 
   <section class="section" id="quote" style="background:var(--white)">
     <div class="wrap">
-      <p class="section-label">Instant Quote</p>
-      <h2>Send photos for an instant quote.</h2>
-      <p class="section-intro">Upload 2–10 photos and describe what needs removed. Verify your phone by text to see your estimate, then review the cancellation policy before accepting. Patrick confirms before work starts.</p>
-      <div id="quote-form" style="margin-top:24px;max-width:560px">
-        <div id="quote-fields">
-          <input type="text" id="q-name" aria-label="Your name" autocomplete="name" placeholder="Your name" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:0.95rem;margin-bottom:10px;font-family:system-ui;background:var(--paper)">
-          <input type="tel" id="q-phone" aria-label="Phone number" autocomplete="tel" placeholder="Phone number" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:0.95rem;margin-bottom:10px;font-family:system-ui;background:var(--paper)">
-          <input type="text" id="q-address" aria-label="Address (optional)" autocomplete="street-address" placeholder="Address (optional)" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:0.95rem;margin-bottom:10px;font-family:system-ui;background:var(--paper)">
-          <textarea id="q-desc" aria-label="Describe what needs removed" placeholder="Describe what needs removed — furniture, appliances, yard debris, whole-room cleanout, etc." rows="3" style="width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:0.95rem;margin-bottom:10px;font-family:system-ui;resize:vertical;background:var(--paper)"></textarea>
-          <div style="margin-bottom:10px">
-            <label for="q-photos" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px dashed var(--line);border-radius:12px;cursor:pointer;font-size:0.9rem;color:var(--slate);background:var(--paper)" id="q-upload-label">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F5F78" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span id="q-upload-text">Upload 2-10 photos</span>
-            </label>
-            <input type="file" id="q-photos" accept="image/*" multiple aria-describedby="q-requirements" style="display:block;width:100%;margin-top:8px;font:inherit">
-          </div>
-          <div id="q-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
-          <p id="q-requirements" style="font-size:0.9rem;color:var(--slate);margin-bottom:12px">Required: name, 10-digit phone number, description, and 2–10 photos. Address is optional.</p>
-          <button id="q-submit" class="btn btn-primary" style="width:100%" disabled>Get Instant Quote</button>
-        </div>
-        <div id="q-error" role="alert" style="color:#b42318;font-size:0.9rem;margin:12px 0;display:none"></div>
-        <noscript><p>JavaScript is required for instant quotes. <a href="sms:+14633249549">Text Patrick your photos</a> or call (463) 324-9549.</p></noscript>
-        <div id="quote-result" style="display:none;background:var(--mist);border-radius:18px;padding:28px;text-align:center"></div>
+      <p class="section-label">Get a Price</p>
+      <h2>Send Patrick photos for a price.</h2>
+      <p class="section-intro">Patrick reviews every request himself and usually replies within 30 to 60 minutes. You get a price before anything is scheduled.</p>
+      <div class="quote-options">
+        <a class="btn btn-primary" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="quote-text">Text Photos to (463) 324-9549</a>
+        <a class="btn btn-outline" href="mailto:contact@jamespropertysolution.com?subject=Junk%20removal%20quote%20request&amp;body=Name%3A%0D%0AZIP%20code%3A%0D%0AWhat%20needs%20to%20go%3A%0D%0AWhere%20it%20is%20(stairs%2C%20basement%2C%20garage)%3A%0D%0AWhen%20you%20need%20it%20gone%3A%0D%0A%0D%0APlease%20attach%20your%20photos%20to%20this%20email." data-placement="quote-email">Email Photos</a>
+        <a class="btn btn-outline" href="tel:+14633249549" data-placement="quote-call">Call (463) 324-9549</a>
       </div>
+      <div class="quote-grid">
+        <article class="card">
+          <h3>What to include</h3>
+          <ul class="checklist">
+            <li>Photos of everything that needs to go</li>
+            <li>Your ZIP code</li>
+            <li>Where the items are &mdash; stairs, basement, garage, or a long carry</li>
+            <li>When you need it gone</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Simple terms</h3>
+          <ul class="checklist">
+            <li>Free to cancel or reschedule up to 24 hours before your time window</li>
+            <li>A flat $50 fee only if you cancel within 24 hours or Patrick can&rsquo;t get access when he arrives</li>
+            <li>Pay when the job is done: cash, check, card, Venmo, Zelle, or Cash App</li>
+          </ul>
+          <p class="note"><a href="/pricing-faq#terms">Full pricing and terms</a></p>
+        </article>
+      </div>
+      <p class="quote-note">Your photos and details are used only to quote, complete, and keep records of your job. <a href="/privacy">Privacy policy</a></p>
     </div>
   </section>
 
@@ -543,6 +559,14 @@ a { color: inherit; text-decoration: none; }
           <summary class="faq-q">Are there items you cannot haul?</summary>
           <p class="faq-a">Hazardous chemicals, fuel, wet paint, medical waste, and unsafe materials are excluded from every job.</p>
         </details>
+        <details class="faq-item">
+          <summary class="faq-q">How do I pay?</summary>
+          <p class="faq-a">Cash, check, card, Venmo, Zelle, or Cash App. Payment is due when the job is done, unless you and Patrick agree on something different ahead of time.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">Can I cancel or reschedule?</summary>
+          <p class="faq-a">Yes. It&rsquo;s free up to 24 hours before your scheduled time window. A flat $50 fee applies only if you cancel within 24 hours or Patrick can&rsquo;t get access to the items when he arrives. There are no other cancellation charges.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -562,6 +586,8 @@ a { color: inherit; text-decoration: none; }
       <a href="tel:+14633249549" data-placement="footer-contact-phone">(463) 324-9549</a>
       <a href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote." data-placement="footer-contact-text">Text for a Quote</a>
       <a href="mailto:contact@jamespropertysolution.com" data-placement="footer-contact-email">contact@jamespropertysolution.com</a>
+      <a href="/pricing-faq#terms">Pricing &amp; terms</a>
+      <a href="/privacy">Privacy policy</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -613,6 +639,5 @@ a { color: inherit; text-decoration: none; }
 })();
 
 </script>
-<script src="/assets/quote-form.js" defer></script>
 </body>
 </html>

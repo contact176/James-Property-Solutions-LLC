@@ -1,5 +1,19 @@
 # Quote form maintenance
 
+> **Paused 2026-12-16 (owner decision).** The homepage no longer loads
+> `assets/quote-form.js`, and the build no longer publishes it. Customers send
+> photos to Patrick by text, email, or phone, and he replies with the price.
+> Published terms: free cancellation or rescheduling up to 24 hours before the
+> time window, and a flat $50 fee only for later cancellations or no access on
+> arrival. These terms are on the homepage and `/pricing-faq#terms`.
+>
+> The quote Worker still enforces its old policy (30%, $50 minimum), the
+> 2-photo minimum and SMS verification. Before the form returns, the Worker
+> must switch to review-only mode (`pending_review`, no automated price),
+> accept 1 photo, and use the 24-hour policy. Then restore the form with
+> visible labels and field-level errors. The script and its tests below are
+> kept for that work.
+
 The website is served by the Cloudflare Worker `james-property-solutions-llc`.
 Both `jamespropertysolution.com` and `www.jamespropertysolution.com` are custom
 domains for that Worker. It publishes static assets from this repository.

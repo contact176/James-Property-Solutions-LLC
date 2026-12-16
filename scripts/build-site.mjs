@@ -3,8 +3,8 @@ import { contentPages, renderContentPage } from './content-pages.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('dist/', root);
-await mkdir(new URL('assets/', output), { recursive: true });
-const files = ['index.html', 'robots.txt', 'sitemap.xml', 'assets/quote-form.js', 'jps-hero-truck.jpg'];
+await mkdir(output, { recursive: true });
+const files = ['index.html', 'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg'];
 for (const file of files) await copyFile(new URL(file, root), new URL(file, output));
 for (const page of contentPages) {
   await writeFile(new URL(`${page.slug}.html`, output), renderContentPage(page));
@@ -20,5 +20,7 @@ await writeFile(new URL('_redirects', output), [
   '',
 ].join('\n'));
 // Explicit allowlist also excludes any stale files left in a prior build directory.
-await writeFile(new URL('.assetsignore', output), '*\n!/index.html\n!/robots.txt\n!/sitemap.xml\n!/_redirects\n!/jps-hero-truck.jpg\n!/assets/\n/assets/*\n!/assets/quote-form.js\n' + contentPages.map(({ slug }) => `!/${slug}.html\n`).join(''));
+// assets/quote-form.js is intentionally not published: the online quote form is paused
+// until the quote Worker is updated (see docs/quote-flow.md).
+await writeFile(new URL('.assetsignore', output), '*\n!/index.html\n!/robots.txt\n!/sitemap.xml\n!/_redirects\n!/jps-hero-truck.jpg\n' + contentPages.map(({ slug }) => `!/${slug}.html\n`).join(''));
 console.log(`Built ${files.length + contentPages.length} public assets and redirects in dist/.`);

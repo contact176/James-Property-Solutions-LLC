@@ -132,12 +132,10 @@ test('manual-review response does not display a price', async () => {
   const app = setup([{ data: { status: 'pending_review' } }]); await app.ready(); await app.get('q-submit').emit('click');
   assert.match(app.get('quote-result').innerHTML, /Under Review/); assert.doesNotMatch(app.get('quote-result').innerHTML, /undefined|Your Quote:/);
 });
-test('error message sits outside the hidden input section and inputs have accessible names', () => {
-  assert.match(html, /<\/div>\s*<div id="q-error" role="alert"/);
-  for (const id of ['q-name','q-phone','q-address','q-desc']) assert.match(html, new RegExp(`id="${id}" aria-label=`));
-  assert.match(html, /<noscript>/); assert.doesNotMatch(html, /PLACEHOLDER_CID/);
-  assert.match(html, /id="q-photos"[^>]*aria-describedby="q-requirements"/);
-  assert.doesNotMatch(html, /id="q-photos"[^>]*display\s*:\s*none/);
+test('homepage does not load the paused quote script; it stays here for the quote Worker update', () => {
+  // The online quote form is paused (owner decision 2026-12-16): requests go to Patrick by text, email, or phone.
+  assert.doesNotMatch(html, /quote-form\.js/);
+  assert.doesNotMatch(html, /id="q-submit"|Instant Quote/);
 });
 test('outdated backend contact number is replaced by the current site contact', async () => {
   const app = setup([{ ok: false, data: { error: 'Text Patrick at +1(317)-794-3067 to verify.' } }]);
