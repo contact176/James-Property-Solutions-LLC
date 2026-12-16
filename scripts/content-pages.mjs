@@ -55,7 +55,6 @@ export const contentPages = [
   },
   {
     slug: 'privacy',
-    eyebrow: 'James Property Solutions LLC',
     title: 'Privacy Policy',
     description: 'How James Property Solutions LLC uses the name, contact details, address, and photos you send when you request a junk removal quote.',
     intro: 'This page explains what information James Property Solutions LLC collects when you ask for a quote or book a job, how it is used, and how to ask for it to be deleted.',
@@ -147,7 +146,6 @@ export function renderContentPage(page) {
   return pageShell({
     title: page.title, description: page.description, canonical: url, schema, page: page.slug,
     body: `<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${escapeHtml(page.title)}</li></ol></nav>
-<p class="section-label">${escapeHtml(page.eyebrow || 'Indianapolis and central Indiana')}</p>
 <h1>${escapeHtml(page.title)}</h1>
 <p class="lead">${escapeHtml(page.intro)}</p>
 ${page.price ? `<p class="page-price">${escapeHtml(page.price)}</p>\n` : ''}${sections}
@@ -161,8 +159,7 @@ export function renderNotFoundPage() {
     title: 'Page not found',
     description: 'This page does not exist. Text Patrick a photo for a junk removal price, or go back to the James Property Solutions homepage.',
     robots: 'noindex',
-    body: `<p class="section-label">Page not found</p>
-<h1>That page isn&rsquo;t here.</h1>
+    body: `<h1>That page isn&rsquo;t here.</h1>
 <p class="lead">The link may be old or mistyped. You can still get a price: text Patrick a photo of what needs to go.</p>
 <div class="quote-options">
   <a class="btn btn-primary" href="${smsQuote}" data-placement="404-text">Text a Photo for a Price</a>

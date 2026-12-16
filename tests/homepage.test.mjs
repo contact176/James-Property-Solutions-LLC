@@ -40,9 +40,9 @@ test('text and button colours meet WCAG AA contrast (4.5:1)', () => {
   assert.ok(contrast(slate, white) >= 4.5, 'body text on white');
   assert.match(css, /\.btn-primary \{ background: var\(--accent-dark\)/);
   assert.match(css, /\.mobile-sticky a:first-child \{ background: var\(--accent-dark\)/);
-  // The light peach is only for the kicker on the dark hero photo.
-  assert.deepEqual(css.match(/#F3B18E/g), ['#F3B18E']);
-  assert.match(css, /\.kicker \{ color: #F3B18E; \}/);
+  // Light text colours are only used on dark backgrounds (hero, how-it-works band, footer).
+  assert.doesNotMatch(css, /#F3B18E/);
+  assert.match(css, /\.how \{ background: var\(--marine\); color: var\(--white\);/);
 });
 
 test('trust strip lists only confirmed facts', () => {
@@ -52,7 +52,8 @@ test('trust strip lists only confirmed facts', () => {
 });
 
 test('service-area chips match the service-area page and have no empty rows', () => {
-  const towns = [...html.match(/<ul class="town-list"[\s\S]*?<\/ul>/)[0].matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]).sort();
+  const towns = [...html.match(/<ul class="town-list"[\s\S]*?<\/ul>/)[0].matchAll(/<li(?: class="town-home")?>([^<]+)<\/li>/g)].map(m => m[1]).filter(t => t !== 'Indianapolis').sort();
+  assert.match(html, /<li class="town-home">Indianapolis<\/li>/);
   const places = contentPages.find(page => page.slug === 'service-area').sections.flatMap(section => section.places || []).sort();
   assert.deepEqual(towns, places);
   assert.doesNotMatch(html, /market-row|agent referrals|Pressure washing/);
@@ -88,4 +89,16 @@ test('menu script opens, closes on link click, and closes on Escape with focus r
   toggle.handlers.click();
   listeners.keydown({ key: 'Escape' });
   assert.equal(menu.hidden, true); assert.equal(toggle.focused, true);
+});
+
+test('how-it-works comes right after the trust strip and is a real ordered sequence', () => {
+  const order = ['class="trust-strip"', 'id="how"', 'id="services"', 'id="area"', 'id="quote"', 'id="faq"'].map(m => html.indexOf(m));
+  assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), `section order ${order}`);
+  const steps = html.match(/<ol class="how-steps">([\s\S]*?)<\/ol>/)[1];
+  assert.deepEqual([...steps.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m => m[1]), ['Text a photo', 'Get a price', 'Patrick hauls it']);
+});
+
+test('no all-caps label sits above section headings, and headings have no trailing period', () => {
+  assert.doesNotMatch(html, /section-label|class="kicker"/);
+  for (const m of html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)) assert.doesNotMatch(m[1], /\.$/, m[1]);
 });
