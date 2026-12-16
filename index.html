@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indianapolis Junk Hauling &amp; Removal | James Property Solutions LLC</title>
-<meta name="description" content="Veteran-owned Indianapolis junk hauling, junk removal, and property cleanout service. Text photos for a fast quote, get clear pricing, and schedule reliable haul-away.">
+<title>Junk Removal Indianapolis, Priced From a Photo | James Property Solutions LLC</title>
+<meta name="description" content="Text Patrick a photo of what needs to go and get a price before anything is scheduled. Single items from $75. Owner-operated, veteran-owned junk removal across Indianapolis and central Indiana.">
 <link rel="canonical" href="https://jamespropertysolution.com/">
-<meta property="og:title" content="Indianapolis Junk Hauling &amp; Removal | James Property Solutions LLC">
-<meta property="og:description" content="Text photos for a fast quote from James Property Solutions LLC. Clear pricing, reliable junk hauling, and cleanout service across Indianapolis and nearby communities.">
+<meta property="og:title" content="Junk Removal Indianapolis, Priced From a Photo | James Property Solutions LLC">
+<meta property="og:description" content="Text Patrick a photo and get a price before anything is scheduled. Owner-operated junk removal and cleanouts across Indianapolis and central Indiana.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jamespropertysolution.com/">
 <script type="application/ld+json">
@@ -19,7 +19,8 @@
   "url": "https://jamespropertysolution.com/",
   "telephone": "+14633249549",
   "email": "contact@jamespropertysolution.com",
-  "description": "Veteran-owned junk hauling, junk removal, and property cleanout services across Indianapolis and Marion County with quote-first scheduling.",
+  "description": "Owner-operated, veteran-owned junk removal and property cleanouts across Indianapolis and central Indiana. Every job is priced from photos before it is scheduled.",
+  "paymentAccepted": "Cash, Check, Credit Card, Debit Card, Venmo, Zelle, Cash App",
   "priceRange": "$75+",
   "founder": { "@type": "Person", "name": "Patrick James" },
   "areaServed": ["Indianapolis","Central Indiana","Speedway","Brownsburg","Avon","Carmel","Greenwood","Fishers","Plainfield","Greenfield","Lebanon"],
@@ -46,6 +47,7 @@
     { "@type": "Question", "name": "How do I get furniture removed in Indianapolis?", "acceptedAnswer": { "@type": "Answer", "text": "Text photos of the furniture, your ZIP code, and access notes — Patrick sends quote expectations before scheduling." } },
     { "@type": "Question", "name": "What can change junk hauling pricing?", "acceptedAnswer": { "@type": "Answer", "text": "Volume, weight, stairs, long carries, and disposal conditions — the quote reflects these before work starts." } },
     { "@type": "Question", "name": "Are there items you cannot haul?", "acceptedAnswer": { "@type": "Answer", "text": "Hazardous chemicals, fuel, wet paint, medical waste, and unsafe materials are excluded from every job." } },
+    { "@type": "Question", "name": "What happens to the items you haul away?", "acceptedAnswer": { "@type": "Answer", "text": "Usable items may go to donation when a receiving organization accepts them; everything else goes to an appropriate disposal or recycling facility. Donation cannot be guaranteed." } },
     { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "Cash, check, card, Venmo, Zelle, or Cash App. Payment is due when the job is done, unless you and Patrick agree on something different ahead of time." } },
     { "@type": "Question", "name": "Can I cancel or reschedule?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free up to 24 hours before your scheduled time window. A flat $50 fee applies only if you cancel within 24 hours or Patrick cannot get access to the items when he arrives. There are no other cancellation charges." } }
   ]
@@ -128,8 +130,16 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.88rem; font-weight: 700; transition: 0.2s ease; cursor: pointer;
   white-space: nowrap;
 }
-.btn-primary { background: var(--accent); color: var(--white); box-shadow: 0 10px 28px rgba(196,98,50,0.22); }
-.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-primary { background: var(--accent-dark); color: var(--white); box-shadow: 0 10px 28px rgba(164,78,37,0.22); }
+.btn-primary:hover { background: #8E431F; transform: translateY(-1px); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.hero a:focus-visible, .footer a:focus-visible, .mobile-sticky a:focus-visible { outline-color: var(--white); }
+.skip-link { position: absolute; left: -100vw; top: 8px; z-index: 200; background: var(--white); color: var(--midnight); padding: 10px 14px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { left: 12px; }
+.nav-phone { font-weight: 700; color: var(--marine); white-space: nowrap; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.menu-toggle { display: none; }
+.mobile-menu { display: none; }
 
 /* ── Hero ─────────────────────────────────────────────── */
 .hero {
@@ -141,36 +151,32 @@ a { color: inherit; text-decoration: none; }
 .kicker, .section-label {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.75rem; letter-spacing: 0.14em;
-  text-transform: uppercase; font-weight: 700; color: #F3B18E;
+  text-transform: uppercase; font-weight: 700; color: var(--accent-dark);
 }
+.kicker { color: #F3B18E; }
 .hero h1, .section h2 {
   font-family: system-ui, -apple-system, sans-serif;
   letter-spacing: -0.02em; line-height: 1.03;
 }
 .hero h1 { margin-top: 12px; font-size: clamp(2.35rem, 6vw, 4.3rem); max-width: 16ch; }
 .hero-sub { margin-top: 20px; color: rgba(255,255,255,0.82); max-width: 600px; font-size: 1.08rem; line-height: 1.6; }
-.hero-actions { margin-top: 32px; }
-.hero-trust {
-  margin-top: 28px;
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.45);
-  letter-spacing: 0.02em;
-  line-height: 1.6;
+.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+/* ── Trust strip ──────────────────────────────────────── */
+.trust-strip { background: var(--white); border-bottom: 1px solid var(--line); }
+.trust-list {
+  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px 24px; padding: 18px 0; font-size: 0.95rem; font-weight: 700; color: var(--marine);
 }
-/* ── Pricing row ──────────────────────────────────────── */
-.pricing-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 20px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 0.875rem;
-  color: var(--slate);
-}
-.pricing-row strong { color: var(--midnight); }
-.pricing-sep { color: var(--line); user-select: none; }
+.trust-list li { display: flex; align-items: center; gap: 8px; }
+.trust-list li::before { content: "\2713"; color: var(--accent-dark); }
+/* ── Price cards ──────────────────────────────────────── */
+.price-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.price-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+.price-card h3 { font-size: 1rem; color: var(--slate); font-weight: 700; }
+.price-card .price { margin-top: 6px; font-size: 1.75rem; font-weight: 800; color: var(--midnight); line-height: 1.1; }
+.price-card p { margin-top: 8px; color: var(--slate); font-size: 0.94rem; }
+.price-note { margin-top: 14px; color: var(--slate); font-size: 0.94rem; }
+.price-note a, .section-intro a { color: var(--teal); text-decoration: underline; }
 .section { padding: 72px 0; }
 .section h2 { margin-top: 10px; font-size: clamp(1.8rem, 4vw, 2.9rem); }
 .section-intro { margin-top: 14px; max-width: 720px; color: var(--slate); font-size: 1.04rem; }
@@ -246,30 +252,11 @@ a { color: inherit; text-decoration: none; }
   font-family: system-ui, -apple-system, sans-serif;
   letter-spacing: 0.04em;
 }
-/* ── Nearby Markets list ──────────────────────────────── */
-.market-list {
-  margin-top: 0;
-  list-style: none;
-  border-top: 1px solid var(--line);
-}
-.market-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.market-name {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.05rem;
-  color: var(--midnight);
-  white-space: nowrap;
-}
-.market-meta {
-  font-size: 0.85rem;
-  color: var(--slate);
-  text-align: right;
+/* ── Town chips ───────────────────────────────────────── */
+.town-list { margin-top: 20px; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.town-list li {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 8px 16px; font-weight: 700; color: var(--marine); font-size: 0.95rem;
 }
 /* ── FAQ accordion ────────────────────────────────────── */
 .faq-list {
@@ -328,14 +315,14 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 8px;
 }
 .footer p { font-size: 0.92rem; line-height: 1.55; }
-.footer-meta { margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.42); }
+.footer-meta { margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.7); }
 .footer a { display: block; margin: 6px 0; font-size: 0.92rem; }
 .footer a:hover { color: var(--white); }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,0.1);
   margin-top: 20px; padding-top: 14px; font-size: 0.82rem;
   display: flex; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; color: rgba(255,255,255,0.42);
+  gap: 10px; flex-wrap: wrap; color: rgba(255,255,255,0.7);
 }
 /* ── Get a price ──────────────────────────────────────── */
 .quote-options { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -350,20 +337,26 @@ a { color: inherit; text-decoration: none; }
   .quote-options .btn { width: 100%; }
   body { padding-bottom: 76px; }
   .wrap { width: min(100% - 28px, 1140px); }
-  .nav-links, .nav-cta { display: none; }
-  .hero { padding-top: 64px; padding-bottom: 52px; background-position: center, 72% center; }
+  .nav-links, .nav-actions { display: none; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 44px; padding: 8px 18px; border-radius: 999px;
+    border: 2px solid var(--line); background: var(--white); color: var(--midnight);
+    font: 700 0.9rem system-ui, -apple-system, sans-serif; cursor: pointer;
+  }
+  .mobile-menu { display: block; border-top: 1px solid var(--line); padding: 8px 0 14px; }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu a { display: block; padding: 12px 0; font-weight: 700; color: var(--marine); border-bottom: 1px solid var(--line); }
+  .mobile-menu a:last-child { border-bottom: 0; }
+  .hero {
+    padding-top: 64px; padding-bottom: 52px;
+    background: linear-gradient(180deg, rgba(8,19,27,0.85) 0%, rgba(8,19,27,0.75) 60%, rgba(8,19,27,0.55) 100%), url('/jps-hero-truck.jpg') 72% center / cover no-repeat;
+  }
+  .trust-list { grid-template-columns: 1fr 1fr; }
+  .price-grid { grid-template-columns: 1fr; }
   .footer-grid, .services-grid, .step-row { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(2.2rem, 13vw, 3.5rem); }
   .hero-actions .btn { width: 100%; }
-  .pricing-row { gap: 4px 16px; }
-  .pricing-sep { display: none; }
-  .market-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 16px 0;
-  }
-  .market-meta { text-align: left; }
   .mobile-sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
@@ -376,14 +369,21 @@ a { color: inherit; text-decoration: none; }
     font-family: system-ui, -apple-system, sans-serif;
     font-size: 0.84rem; font-weight: 700;
   }
-  .mobile-sticky a:first-child { background: var(--accent); color: var(--white); }
+  .mobile-sticky a:first-child { background: var(--accent-dark); color: var(--white); }
+}
+@media (max-width: 480px) {
+  .nav { min-height: 64px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand small { display: none; }
+  .brand strong { font-size: 0.98rem; }
   .mobile-sticky a:last-child { background: var(--white); color: var(--midnight); }
 }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="topbar">
-    Same-day pickup when the route allows — <a href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A">text photos now</a>
+    Text a photo to <a href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="topbar-text">(463) 324-9549</a> &mdash; Patrick usually replies within 30 to 60 minutes.
   </div>
 <header class="header" id="top">
   <div class="wrap nav">
@@ -396,31 +396,54 @@ a { color: inherit; text-decoration: none; }
     </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#services">Services</a>
-      <a href="#quote">Get a Price</a>
+      <a href="/pricing-faq">Pricing</a>
       <a href="#area">Service Area</a>
+      <a href="#quote">Get a Price</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="tel:+14633249549" data-placement="header-nav">Call Patrick</a>
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:+14633249549" data-placement="header-phone">(463) 324-9549</a>
+      <a class="btn btn-primary nav-cta" href="tel:+14633249549" data-placement="header-nav">Call Patrick</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
   </div>
+  <nav id="mobile-menu" class="wrap mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="#services">Services</a>
+    <a href="/pricing-faq">Pricing &amp; terms</a>
+    <a href="#area">Service area</a>
+    <a href="#quote">Get a price</a>
+    <a href="#faq">Questions</a>
+    <a href="tel:+14633249549" data-placement="mobile-menu-call">Call (463) 324-9549</a>
+  </nav>
 </header>
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap hero-single">
-      <p class="kicker">Indianapolis Junk Hauling &amp; Removal</p>
-      <h1>Direct junk hauling &amp; removal in Indianapolis.</h1>
-      <p class="hero-sub">One-man junk hauling operation. Patrick answers calls and texts directly, confirms scope before anything starts, and handles the job personally.</p>
+      <p class="kicker">Owner-operated &middot; Indianapolis &amp; central Indiana</p>
+      <h1>Junk removal in Indianapolis, priced from a photo.</h1>
+      <p class="hero-sub">Text Patrick a photo of what needs to go. He replies with a price before anything is scheduled, then shows up and hauls it himself. No crew you haven&rsquo;t met, no surprise charges.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="hero-primary">Text Photos for a Quote</a>
-        <a class="btn" href="#quote" style="background:var(--white);color:var(--midnight)" data-placement="hero-send-options">More Ways to Send Photos</a>
+        <a class="btn btn-primary" href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote.%20Here%20are%20my%20photos%20and%20details%3A" data-placement="hero-primary">Text a Photo for a Price</a>
+        <a class="btn btn-outline" href="tel:+14633249549" data-placement="hero-call">Call (463) 324-9549</a>
       </div>
-      <p class="hero-trust">Veteran-owned</p>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Why customers choose Patrick">
+    <div class="wrap">
+      <ul class="trust-list">
+        <li>Owner-operated</li>
+        <li>Price before pickup</li>
+        <li>Veteran-owned</li>
+        <li>Cash, card, or app payments</li>
+      </ul>
     </div>
   </section>
 
   <section class="section" id="services">
     <div class="wrap">
       <p class="section-label">Services</p>
-      <h2>You text Patrick. He replies directly.</h2>
-      <p class="section-intro">All junk hauling jobs start with a quote. Final price depends on volume, access, stairs, and disposal conditions &mdash; Patrick confirms scope before work begins.</p>
+      <h2>What Patrick hauls</h2>
+      <p class="section-intro">Single items, partial loads, and full cleanouts. Every job is priced from your photos first, and the price is confirmed before work starts.</p>
       <div class="services-grid">
         <article class="card">
           <h3>Junk &amp; Bulky Items</h3>
@@ -446,33 +469,42 @@ a { color: inherit; text-decoration: none; }
             <li>Vacant and distressed properties</li>
             <li>Fire cleanup debris removal</li>
             <li>Code violation haul-away</li>
-            <li>Pressure washing (when quoted)</li>
           </ul>
         </article>
       </div>
-      <div class="pricing-row">
-        <span>Single items from <strong>$75</strong></span>
-        <span class="pricing-sep">&middot;</span>
-        <span>Full loads from <strong>$400</strong></span>
-        <span class="pricing-sep">&middot;</span>
-        <span>All pricing confirmed before work starts</span>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3>Single item</h3>
+          <p class="price">From $75</p>
+          <p>One bulky item, priced from your photo.</p>
+        </article>
+        <article class="price-card">
+          <h3>Full load</h3>
+          <p class="price">From $400</p>
+          <p>Larger cleanouts, priced from photos of the whole job.</p>
+        </article>
+        <article class="price-card">
+          <h3>Whole-home cleanouts</h3>
+          <p class="price">Quoted per job</p>
+          <p>Estate, rental turnover, and vacant property cleanouts are priced from photos or a walk-through.</p>
+        </article>
       </div>
-      <p class="section-intro"><a href="/pricing-faq">How pricing works and common questions</a></p>
+      <p class="price-note">The final price depends on volume, weight, stairs, and disposal, and it is confirmed before work starts. <a href="/pricing-faq">How pricing works</a> &middot; <a href="/pricing-faq#terms">Cancellation and payment terms</a></p>
       <div class="step-row">
         <article class="step">
           <span>1</span>
-          <h3>Send photos</h3>
-          <p>Photos, ZIP code, and access notes. Patrick responds directly &mdash; usually within 30 to 60 minutes.</p>
+          <h3>Text a photo</h3>
+          <p>Include your ZIP code and where the items are (garage, basement, upstairs). Patrick usually replies within 30 to 60 minutes.</p>
         </article>
         <article class="step">
           <span>2</span>
-          <h3>Review quote</h3>
-          <p>Patrick confirms scope and sends clear price expectations before any work starts.</p>
+          <h3>Get a price</h3>
+          <p>Patrick replies with a price before anything is scheduled, and it is confirmed before work starts.</p>
         </article>
         <article class="step">
           <span>3</span>
-          <h3>Schedule pickup</h3>
-          <p>Agree on a time window and the job gets done. One point of contact start to finish.</p>
+          <h3>Patrick hauls it</h3>
+          <p>You pick a time window. Patrick loads and hauls everything himself &mdash; one point of contact from start to finish.</p>
         </article>
       </div>
     </div>
@@ -484,22 +516,22 @@ a { color: inherit; text-decoration: none; }
   <section class="section area" id="area">
     <div class="wrap">
       <p class="section-label">Service Area</p>
-      <h2>Serving Indianapolis and nearby communities.</h2>
-      <p class="section-intro">Serving Indianapolis and surrounding central Indiana communities. Jobs are scheduled by route timing and project scope. <a href="/service-area">Check the service area</a>.</p>
-      <div class="coverage-primary">
+      <h2>Indianapolis and nearby towns</h2>
+      <p class="section-intro">Most jobs in Indianapolis can be scheduled within the week. Patrick also works in the towns below and across central Indiana &mdash; text your ZIP code to check timing. <a href="/service-area">Full service area</a></p>
+      <div class="coverage-primary" style="margin-top:24px">
         <h3>Indianapolis<br>Marion County</h3>
         <p>Primary coverage. Most jobs in this area can be scheduled within the week.</p>
       </div>
-      <ul class="market-list" style="margin-top:24px">
-        <li class="market-row" id="market-speedway"><span class="market-name">Speedway</span><span class="market-meta">Junk hauling for garage cleanouts, move-out debris, homeowner pickups</span></li>
-        <li class="market-row" id="market-avon"><span class="market-name">Avon</span><span class="market-meta">Furniture hauling, appliance pickup, move-out cleanouts</span></li>
-        <li class="market-row" id="market-brownsburg"><span class="market-name">Brownsburg</span><span class="market-meta">Landlord turnover, estate cleanouts, full-load junk hauling</span></li>
-        <li class="market-row" id="market-carmel"><span class="market-name">Carmel</span><span class="market-meta">Listing-prep cleanup, seller move-outs, agent referrals</span></li>
-        <li class="market-row" id="market-greenwood"><span class="market-name">Greenwood</span><span class="market-meta">Basement cleanouts, property manager debris, post-project junk hauling</span></li>
-        <li class="market-row" id="market-fishers"><span class="market-name">Fishers</span></li>
-        <li class="market-row" id="market-plainfield"><span class="market-name">Plainfield</span></li>
-        <li class="market-row" id="market-greenfield"><span class="market-name">Greenfield</span></li>
-        <li class="market-row" id="market-lebanon"><span class="market-name">Lebanon</span></li>
+      <ul class="town-list" aria-label="Nearby towns served">
+        <li>Avon</li>
+        <li>Brownsburg</li>
+        <li>Carmel</li>
+        <li>Fishers</li>
+        <li>Greenfield</li>
+        <li>Greenwood</li>
+        <li>Lebanon</li>
+        <li>Plainfield</li>
+        <li>Speedway</li>
       </ul>
     </div>
   </section>
@@ -560,6 +592,10 @@ a { color: inherit; text-decoration: none; }
           <p class="faq-a">Hazardous chemicals, fuel, wet paint, medical waste, and unsafe materials are excluded from every job.</p>
         </details>
         <details class="faq-item">
+          <summary class="faq-q">What happens to the items you haul away?</summary>
+          <p class="faq-a">Usable items may go to donation when a receiving organization accepts them; everything else goes to an appropriate disposal or recycling facility. Donation cannot be guaranteed.</p>
+        </details>
+        <details class="faq-item">
           <summary class="faq-q">How do I pay?</summary>
           <p class="faq-a">Cash, check, card, Venmo, Zelle, or Cash App. Payment is due when the job is done, unless you and Patrick agree on something different ahead of time.</p>
         </details>
@@ -577,8 +613,8 @@ a { color: inherit; text-decoration: none; }
   <div class="wrap footer-grid">
     <div>
       <strong>James Property Solutions LLC</strong>
-      <p>Junk hauling and property cleanouts across Indianapolis and Marion County.</p>
-      <p class="footer-meta">Veteran-owned &middot; Serving the Indianapolis metro</p>
+      <p>Owner-operated junk removal and cleanouts in Indianapolis and central Indiana.</p>
+      <p class="footer-meta">Veteran-owned &middot; Serving Indianapolis and central Indiana</p>
     </div>
 
     <div>
@@ -602,6 +638,21 @@ a { color: inherit; text-decoration: none; }
 </div>
 
 <script>
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (!toggle || !menu) return;
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+    menu.hidden = !open;
+  };
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
+  menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
+  });
+})();
 (() => {
   const CTA_PATTERN = /^(sms|tel|mailto):/i;
   function normalizeText(v) { return (v || "").replace(/\s+/g, " ").trim(); }
