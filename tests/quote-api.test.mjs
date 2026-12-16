@@ -219,3 +219,30 @@ test('helpers: phone numbers, image sniffing, AI output parsing and prompt safet
   assert.equal(req.temperature, 0);
   assert.match(req.messages[1].content[1].image_url.url, /^data:image\/jpeg;base64,\/9j\//);
 });
+
+test('simultaneous double taps save one quote and all show the same answer', async () => {
+  // A slow AI keeps all three taps in flight together, past the duplicate check.
+  const { env, db, stored, aiCalls } = await makeEnv({ ai: async () => { await new Promise((r) => setTimeout(r, 30)); return { response: JSON.stringify(goodAssessment) }; } });
+  const deleted = [];
+  env.QUOTE_IMAGES.delete = async (keys) => { for (const k of keys) { deleted.push(k); stored.delete(k); } };
+  const key = crypto.randomUUID();
+  const results = await Promise.all([1, 2, 3].map((n) => run(env, post(form({ request_key: key }), { 'CF-Connecting-IP': `203.0.113.${n}` }))));
+  assert.deepEqual(results.map((r) => r.res.status), [200, 200, 200]);
+  assert.equal(new Set(results.map((r) => r.body.ref)).size, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM quotes').get().n, 1);
+  assert.equal(stored.size, 1, 'only the saved quote keeps photos');
+  assert.equal(aiCalls.length, 3, 'the race really happened');
+  assert.equal(deleted.length, 2);
+});
+
+test('photo encoding for the AI is native-fast and exact', async () => {
+  const { toBase64 } = await import('../src/vision.mjs');
+  const bytes = crypto.getRandomValues(new Uint8Array(65536));
+  const big = new Uint8Array(2 * 1024 * 1024).fill(0xab);
+  assert.equal(toBase64(bytes), Buffer.from(bytes).toString('base64'));
+  assert.equal(toBase64(bytes.subarray(3, 1003)), Buffer.from(bytes.subarray(3, 1003)).toString('base64'), 'respects views');
+  assert.equal(toBase64(bytes.buffer), Buffer.from(bytes).toString('base64'), 'accepts ArrayBuffer');
+  const t = performance.now();
+  for (let i = 0; i < 10; i++) toBase64(big);
+  assert.ok((performance.now() - t) / 10 < 10, '2 MB photo encodes in under 10 ms');
+});

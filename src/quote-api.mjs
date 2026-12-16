@@ -230,6 +230,13 @@ export async function handleQuote(request, env, ctx, { now = Date.now(), fetchIm
       'instant-ai-v1', iso, keyHash
     ).run();
   } catch {
+    // Two taps of the same request can pass the duplicate check together; the database keeps one.
+    // The later tap shows the saved answer and removes its own copy of the photos.
+    const saved = await env.QUOTES_DB.prepare('SELECT quote_details FROM quotes WHERE submission_key_hash = ?').bind(keyHash).first().catch(() => null);
+    if (saved) {
+      ctx?.waitUntil?.(Promise.resolve(env.QUOTE_IMAGES.delete?.(keys)).catch(() => {}));
+      try { return json(JSON.parse(saved.quote_details).customerResult); } catch { return fail(409, 'This request was already sent.'); }
+    }
     return fail(503, `Your request couldn't be saved. Text photos to ${PHONE_DISPLAY} instead.`);
   }
 

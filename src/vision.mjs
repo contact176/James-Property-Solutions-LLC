@@ -1,4 +1,5 @@
 // Photo assessment with Cloudflare Workers AI. Returns the shape priceQuote() expects, or throws.
+import { Buffer } from 'node:buffer';
 import { CATEGORY_NAMES, PRICING } from './pricing.mjs';
 
 export const VISION_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
@@ -67,11 +68,10 @@ export function buildRequest(photos, description) {
   };
 }
 
+// Native encoding: a JavaScript loop took ~40 ms of CPU per 750 KB photo, beyond the Workers CPU budget.
 export function toBase64(bytes) {
   const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  let binary = '';
-  for (let i = 0; i < view.length; i += 0x8000) binary += String.fromCharCode(...view.subarray(i, i + 0x8000));
-  return btoa(binary);
+  return Buffer.from(view.buffer, view.byteOffset, view.byteLength).toString('base64');
 }
 
 /** Parses and strictly checks the model output. Throws on anything unexpected. */
