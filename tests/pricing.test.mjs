@@ -7,9 +7,10 @@ const a = (items, min, max, extra = {}) => ({ items, loadEstimate: { min, max },
 test('approved price table (2026-12-16)', () => {
   assert.equal(PRICING.singleItem, 75);
   assert.deepEqual([1, 2, 3, 4].map((q) => priceForQuarters(q)), [110, 175, 240, 300]);
-  assert.equal(priceForQuarters(5), 410, '1 load + a quarter');
-  assert.equal(priceForQuarters(8), 600, 'two full loads');
-  assert.deepEqual(Object.fromEntries(Object.entries(PRICING.extras).map(([k, v]) => [k, v.price])), { refrigerant: 35, tire: 10, mattress: 15, screen: 20 });
+  assert.deepEqual([5, 6, 7, 8].map((q) => priceForQuarters(q)), [365, 425, 485, 545], 'second load: share of $245, rounded up to $5');
+  for (let q = 2; q <= 12; q++) assert.ok(priceForQuarters(q) > priceForQuarters(q - 1), `price rises with size at ${q}`);
+  assert.deepEqual(Object.fromEntries(Object.entries(PRICING.extras).map(([k, v]) => [k, v.price])), { refrigerant: 35, tire: 10, mattress: 15, screen: 20, stairs: 30 });
+  assert.equal(PRICING.extraLoadPrice, 245);
   assert.throws(() => priceForQuarters(0));
 });
 
@@ -74,7 +75,7 @@ test('declared count is charged even when the photos show more', () => {
 });
 
 test('two full loads are instant; more goes to Patrick', () => {
-  assert.equal(priceQuote(a([{ category: 'other_large', count: 9 }], 1.8, 2)).display, '$600');
+  assert.equal(priceQuote(a([{ category: 'other_large', count: 9 }], 1.8, 2)).display, '$545');
   const big = priceQuote(a([{ category: 'other_large', count: 15 }], 2.5, 3));
   assert.equal(big.status, 'review');
   assert.equal(big.reasons[0], 'too_big');
@@ -128,4 +129,12 @@ test('admin line items match the shown price', () => {
   const r = priceQuote(a([{ category: 'refrigerator', count: 1 }], 0.25, 0.35), { extras: { refrigerant: 1 } });
   assert.deepEqual(adminLineItems(r), [{ item: 'Single item pickup', price: 75 }, { item: 'Refrigerant removal (fridge, freezer, AC or dehumidifier) × 1', price: 35 }]);
   assert.deepEqual(adminLineItems({ status: 'review' }), []);
+});
+
+test('stairs fee: $30 per declared item over 50 lb, never guessed from photos', () => {
+  const sofa = priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.45), { extras: { stairs: 1 } });
+  assert.equal(sofa.display, '$105');
+  assert.deepEqual(sofa.extras.map((e) => [e.key, e.count, e.amount]), [['stairs', 1, 30]]);
+  assert.equal(priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.45)).display, '$75', 'no stairs fee unless declared');
+  assert.equal(priceQuote(a([{ category: 'dresser', count: 2 }], 0.4, 0.5), { extras: { stairs: 2 } }).display, '$235');
 });

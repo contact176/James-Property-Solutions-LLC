@@ -23,6 +23,10 @@ test('pricing page publishes exactly the engine prices', async () => {
   const e = PRICING.extras;
   assert.match(html, new RegExp(`\\$${e.refrigerant.price} for each fridge`));
   assert.match(html, new RegExp(`\\$${e.tire.price} per tire, \\$${e.mattress.price} per mattress or box spring, and \\$${e.screen.price} per TV`));
+  assert.ok(html.includes(`over 50 lb that must be carried up or down stairs are $${e.stairs.price} each`));
+  const share = (q) => priceForQuarters(4 + q) - priceForQuarters(4);
+  assert.ok(html.includes(`$${share(1)} for a quarter, $${share(2)} for half and $${share(3)} for three quarters`));
+  assert.doesNotMatch(html, /no extra charge for stairs/i);
   assert.match(html, /id="prices"/);
   assert.match(html, /priced by weight/);
 });
@@ -34,7 +38,10 @@ test('homepage price list and form fees match the engine', async () => {
   assert.match(list, new RegExp(`Half truckload</dt>\\s*<dd class="price">\\$${priceForQuarters(2)}<`));
   assert.match(list, new RegExp(`Full truckload</dt>\\s*<dd class="price">\\$${priceForQuarters(4)}<`));
   assert.match(list, new RegExp(`quarter load is \\$${priceForQuarters(1)}`));
-  assert.match(list, new RegExp(`Three quarters is \\$${priceForQuarters(3)}`));
+  assert.ok(list.includes(`Three quarters is $${priceForQuarters(3)}. Each extra load is $${PRICING.extraLoadPrice}.`));
+  assert.ok(html.includes(`Each truckload after the first is $${PRICING.extraLoadPrice}`));
+  assert.ok(html.includes(`Items over 50 lb carried on stairs are $${PRICING.extras.stairs.price} each.`));
+  assert.doesNotMatch(html, /no extra charge for stairs/i);
   for (const [key, extra] of Object.entries(PRICING.extras)) {
     assert.match(html, new RegExp(`name="extra_${key}"`), key);
     assert.ok(html.includes(`$${extra.price} each`), `form shows ${key} fee`);

@@ -3,14 +3,15 @@
 // after real jobs without touching the quote logic.
 
 export const PRICING = Object.freeze({
-  version: 'jps-pricing-2026-12-16',
+  version: 'jps-pricing-2026-12-16b',
   // One "load" is a 6-foot pickup bed filled level with the top of the bed sides.
   loadCubicYards: 2,
   singleItem: 75,
   // A single item larger than this share of a load is priced by space instead.
   singleItemMaxLoad: 0.5,
   quarterPrices: { 1: 110, 2: 175, 3: 240, 4: 300 },
-  extraLoadPrice: 300,
+  // Each load after the first (owner decision 2026-12-16). A partly full extra load pays its share, rounded up to $5.
+  extraLoadPrice: 245,
   // Larger jobs are priced by Patrick (walk-through or photos), not instantly.
   maxInstantLoads: 2,
   // Estimates are rounded up to the next quarter load, ignoring tiny overruns.
@@ -19,7 +20,9 @@ export const PRICING = Object.freeze({
     refrigerant: { label: 'Refrigerant removal (fridge, freezer, AC or dehumidifier)', price: 35 },
     tire: { label: 'Tire disposal', price: 10 },
     mattress: { label: 'Mattress or box spring disposal', price: 15 },
-    screen: { label: 'TV or monitor recycling', price: 20 }
+    screen: { label: 'TV or monitor recycling', price: 20 },
+    // Owner decision 2026-12-16: items over 50 lb carried up or down stairs.
+    stairs: { label: 'Stairs carry, item over 50 lb', price: 30 }
   })
 });
 
@@ -97,8 +100,9 @@ export function priceForQuarters(quarters, pricing = PRICING) {
   const fullLoads = Math.floor(quarters / 4);
   const rest = quarters % 4;
   let total = 0;
-  if (fullLoads > 0) total += pricing.quarterPrices[4] + (fullLoads - 1) * pricing.extraLoadPrice;
-  if (rest > 0) total += pricing.quarterPrices[rest];
+  if (fullLoads === 0) return pricing.quarterPrices[rest];
+  total += pricing.quarterPrices[4] + (fullLoads - 1) * pricing.extraLoadPrice;
+  if (rest > 0) total += Math.ceil((pricing.extraLoadPrice * rest) / 4 / 5) * 5;
   return total;
 }
 

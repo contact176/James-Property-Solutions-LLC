@@ -164,7 +164,7 @@
       if (!token) return;
 
       var body = new FormData();
-      ['name', 'phone', 'address', 'description', 'extra_refrigerant', 'extra_tire', 'extra_mattress', 'extra_screen'].forEach(function (k) { body.set(k, data.get(k) || ''); });
+      ['name', 'phone', 'address', 'description', 'extra_refrigerant', 'extra_tire', 'extra_mattress', 'extra_screen', 'extra_stairs'].forEach(function (k) { body.set(k, data.get(k) || ''); });
       if (data.get('heavy') === 'yes') body.set('heavy', 'yes');
       body.set('consent', 'yes');
       body.set('request_key', requestKey);
