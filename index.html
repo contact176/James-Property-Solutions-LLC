@@ -10,6 +10,17 @@
 <meta property="og:description" content="Text Patrick a photo and get a price before anything is scheduled. Owner-operated junk removal and cleanouts across Indianapolis and central Indiana.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jamespropertysolution.com/">
+<meta name="theme-color" content="#0A1A26">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:site_name" content="James Property Solutions LLC">
+<meta property="og:image" content="https://jamespropertysolution.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="James Property Solutions LLC: Junk removal in Indianapolis, priced from a photo. Text (463) 324-9549.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -17,6 +28,8 @@
   "@id": "https://jamespropertysolution.com/#business",
   "name": "James Property Solutions LLC",
   "url": "https://jamespropertysolution.com/",
+  "image": "https://jamespropertysolution.com/assets/og-image.jpg",
+  "logo": "https://jamespropertysolution.com/assets/logo-512.png",
   "telephone": "+14633249549",
   "email": "contact@jamespropertysolution.com",
   "description": "Owner-operated, veteran-owned junk removal and property cleanouts across Indianapolis and central Indiana. Every job is priced from photos before it is scheduled.",
@@ -53,332 +66,6 @@
   ]
 }
 </script>
-<style>
-:root {
-  --midnight: #0A1A26;
-  --marine: #123247;
-  --teal: #1F5F78;
-  --mist: #EAF2F6;
-  --paper: #FDFCF9;
-  --slate: #5B6875;
-  --line: #D8E1E8;
-  --accent: #C46232;
-  --accent-dark: #A44E25;
-  --white: #FFFFFF;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  color: var(--midnight);
-  background:
-    radial-gradient(circle at 8% 10%, rgba(31,95,120,0.08), transparent 32%),
-    radial-gradient(circle at 92% 12%, rgba(196,98,50,0.08), transparent 30%),
-    var(--paper);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-.wrap { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
-.topbar {
-  background: var(--midnight);
-  color: rgba(255,255,255,0.9);
-  text-align: center;
-  font-size: 0.84rem; font-weight: 600;
-  letter-spacing: 0.02em; padding: 10px 16px;
-}
-.topbar a { color: var(--white); text-decoration: underline; }
-.header {
-  position: sticky; top: 0; z-index: 100;
-  border-bottom: 1px solid var(--line);
-  background: rgba(253,252,249,0.94);
-  backdrop-filter: blur(10px);
-}
-.nav {
-  min-height: 76px; display: flex;
-  align-items: center; justify-content: space-between; gap: 18px;
-}
-.brand { display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-  width: 46px; height: 46px; border-radius: 13px;
-  background: linear-gradient(140deg, var(--marine), var(--teal));
-  color: var(--white); display: grid; place-items: center;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-weight: 700; font-size: 0.86rem;
-}
-.brand strong {
-  display: block;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.03rem; line-height: 1.08;
-}
-.brand small {
-  display: block; margin-top: 2px; color: var(--slate);
-  font-size: 0.72rem; text-transform: uppercase;
-  letter-spacing: 0.09em; font-weight: 700;
-}
-.nav-links {
-  display: flex; align-items: center; gap: 16px;
-  font-size: 0.91rem; font-weight: 700; color: var(--marine);
-}
-.nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s ease; }
-.nav-links a:hover { border-bottom-color: var(--accent); color: var(--accent-dark); }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  gap: 8px; border-radius: 999px; padding: 12px 22px;
-  border: 2px solid transparent;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.88rem; font-weight: 700; transition: 0.2s ease; cursor: pointer;
-  white-space: nowrap;
-}
-.btn-primary { background: var(--accent-dark); color: var(--white); box-shadow: 0 10px 28px rgba(164,78,37,0.22); }
-.btn-primary:hover { background: #8E431F; transform: translateY(-1px); }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-.hero a:focus-visible, .footer a:focus-visible, .mobile-sticky a:focus-visible { outline-color: var(--white); }
-.skip-link { position: absolute; left: -100vw; top: 8px; z-index: 200; background: var(--white); color: var(--midnight); padding: 10px 14px; border-radius: 8px; font-weight: 700; }
-.skip-link:focus { left: 12px; }
-.nav-phone { font-weight: 700; color: var(--marine); white-space: nowrap; }
-.nav-actions { display: flex; align-items: center; gap: 16px; }
-.menu-toggle { display: none; }
-.mobile-menu { display: none; }
-
-/* ── Hero ─────────────────────────────────────────────── */
-.hero {
-  padding: 88px 0 68px;
-  background: linear-gradient(90deg, rgba(8, 19, 27, 0.88) 0%, rgba(8, 19, 27, 0.68) 38%, transparent 75%), url('/jps-hero-truck.jpg') center 56% / cover no-repeat;
-  color: var(--white);
-}
-.hero-single { max-width: 760px; }
-.kicker, .section-label {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.75rem; letter-spacing: 0.14em;
-  text-transform: uppercase; font-weight: 700; color: var(--accent-dark);
-}
-.kicker { color: #F3B18E; }
-.hero h1, .section h2 {
-  font-family: system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em; line-height: 1.03;
-}
-.hero h1 { margin-top: 12px; font-size: clamp(2.35rem, 6vw, 4.3rem); max-width: 16ch; }
-.hero-sub { margin-top: 20px; color: rgba(255,255,255,0.82); max-width: 600px; font-size: 1.08rem; line-height: 1.6; }
-.hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
-/* ── Trust strip ──────────────────────────────────────── */
-.trust-strip { background: var(--white); border-bottom: 1px solid var(--line); }
-.trust-list {
-  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 12px 24px; padding: 18px 0; font-size: 0.95rem; font-weight: 700; color: var(--marine);
-}
-.trust-list li { display: flex; align-items: center; gap: 8px; }
-.trust-list li::before { content: "\2713"; color: var(--accent-dark); }
-/* ── Price cards ──────────────────────────────────────── */
-.price-grid { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.price-card { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.price-card h3 { font-size: 1rem; color: var(--slate); font-weight: 700; }
-.price-card .price { margin-top: 6px; font-size: 1.75rem; font-weight: 800; color: var(--midnight); line-height: 1.1; }
-.price-card p { margin-top: 8px; color: var(--slate); font-size: 0.94rem; }
-.price-note { margin-top: 14px; color: var(--slate); font-size: 0.94rem; }
-.price-note a, .section-intro a { color: var(--teal); text-decoration: underline; }
-.section { padding: 72px 0; }
-.section h2 { margin-top: 10px; font-size: clamp(1.8rem, 4vw, 2.9rem); }
-.section-intro { margin-top: 14px; max-width: 720px; color: var(--slate); font-size: 1.04rem; }
-.area, .faq { background: var(--white); }
-.services-grid {
-  margin-top: 28px; display: grid;
-  grid-template-columns: repeat(3, 1fr); gap: 16px;
-}
-.card {
-  background: var(--paper); border: 1px solid var(--line);
-  border-radius: 18px; padding: 20px;
-}
-.card h3 {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.05rem; line-height: 1.2;
-}
-.card p, .card li { color: var(--slate); }
-.note { margin-top: 10px; font-size: 0.86rem; }
-.checklist { margin-top: 14px; list-style: none; display: grid; gap: 8px; }
-.checklist li::before { content: "\2713"; color: var(--marine); font-weight: 700; margin-right: 8px; }
-.step-row {
-  margin-top: 22px; display: grid;
-  grid-template-columns: repeat(3, 1fr); gap: 12px;
-}
-.step {
-  background: var(--mist);
-  border-radius: 14px; padding: 16px;
-}
-.step span {
-  width: 34px; height: 34px; border-radius: 50%;
-  background: var(--marine); color: var(--white);
-  display: grid; place-items: center;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.82rem;
-}
-.step h3 {
-  margin-top: 9px;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-}
-.step p { margin-top: 5px; color: var(--slate); font-size: 0.94rem; }
-.owner-voice { margin-top: 10px; color: var(--slate); }
-.owner-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
-/* ── Coverage / Service Area ─────────────────────────────── */
-.coverage-primary {
-  background: var(--marine);
-  border-radius: 20px;
-  padding: 32px;
-  color: var(--white);
-}
-.coverage-primary h3 {
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.7rem;
-  line-height: 1.05;
-  color: var(--white);
-  letter-spacing: -0.01em;
-}
-.coverage-primary p {
-  margin-top: 12px;
-  color: rgba(255,255,255,0.7);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-.coverage-zip {
-  display: inline-block;
-  margin-top: 18px;
-  background: rgba(255,255,255,0.1);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 8px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.7);
-  font-family: system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.04em;
-}
-/* ── Town chips ───────────────────────────────────────── */
-.town-list { margin-top: 20px; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-.town-list li {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
-  padding: 8px 16px; font-weight: 700; color: var(--marine); font-size: 0.95rem;
-}
-/* ── FAQ accordion ────────────────────────────────────── */
-.faq-list {
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-}
-.faq-item {
-  border-bottom: 1px solid var(--line);
-}
-.faq-q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 22px 0;
-  cursor: pointer;
-  list-style: none;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 1.05rem;
-  color: var(--midnight);
-  user-select: none;
-  gap: 16px;
-}
-.faq-q::-webkit-details-marker { display: none; }
-.faq-q::after {
-  content: "+";
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--mist);
-  color: var(--marine);
-  font-size: 1.1rem;
-  font-weight: 400;
-  display: grid;
-  place-items: center;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-.faq-item[open] .faq-q::after {
-  background: var(--marine);
-  color: var(--white);
-  content: "\2212";
-}
-.faq-a {
-  padding: 0 0 22px;
-  color: var(--slate);
-  max-width: 720px;
-  font-size: 0.96rem;
-  line-height: 1.6;
-}
-/* ── Footer ────────────────────────────────────────────── */
-.footer { background: #08131B; color: rgba(255,255,255,0.72); padding: 42px 0 24px; }
-.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.footer strong {
-  display: block; color: var(--white);
-  font-family: system-ui, -apple-system, sans-serif;
-  margin-bottom: 8px;
-}
-.footer p { font-size: 0.92rem; line-height: 1.55; }
-.footer-meta { margin-top: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.7); }
-.footer a { display: block; margin: 6px 0; font-size: 0.92rem; }
-.footer a:hover { color: var(--white); }
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
-  margin-top: 20px; padding-top: 14px; font-size: 0.82rem;
-  display: flex; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap; color: rgba(255,255,255,0.7);
-}
-/* ── Get a price ──────────────────────────────────────── */
-.quote-options { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-.btn-outline { background: var(--white); color: var(--midnight); border-color: var(--line); }
-.btn-outline:hover { border-color: var(--marine); }
-.quote-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.quote-grid a, .quote-note a { text-decoration: underline; color: var(--teal); }
-.quote-note { margin-top: 16px; font-size: 0.9rem; color: var(--slate); }
-.mobile-sticky { display: none; }
-@media (max-width: 980px) {
-  .quote-grid { grid-template-columns: 1fr; }
-  .quote-options .btn { width: 100%; }
-  body { padding-bottom: 76px; }
-  .wrap { width: min(100% - 28px, 1140px); }
-  .nav-links, .nav-actions { display: none; }
-  .menu-toggle {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 44px; min-width: 44px; padding: 8px 18px; border-radius: 999px;
-    border: 2px solid var(--line); background: var(--white); color: var(--midnight);
-    font: 700 0.9rem system-ui, -apple-system, sans-serif; cursor: pointer;
-  }
-  .mobile-menu { display: block; border-top: 1px solid var(--line); padding: 8px 0 14px; }
-  .mobile-menu[hidden] { display: none; }
-  .mobile-menu a { display: block; padding: 12px 0; font-weight: 700; color: var(--marine); border-bottom: 1px solid var(--line); }
-  .mobile-menu a:last-child { border-bottom: 0; }
-  .hero {
-    padding-top: 64px; padding-bottom: 52px;
-    background: linear-gradient(180deg, rgba(8,19,27,0.85) 0%, rgba(8,19,27,0.75) 60%, rgba(8,19,27,0.55) 100%), url('/jps-hero-truck.jpg') 72% center / cover no-repeat;
-  }
-  .trust-list { grid-template-columns: 1fr 1fr; }
-  .price-grid { grid-template-columns: 1fr; }
-  .footer-grid, .services-grid, .step-row { grid-template-columns: 1fr; }
-  .hero h1 { font-size: clamp(2.2rem, 13vw, 3.5rem); }
-  .hero-actions .btn { width: 100%; }
-  .mobile-sticky {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    background: var(--midnight); padding: 10px 12px;
-    box-shadow: 0 -12px 28px rgba(0,0,0,0.3);
-  }
-  .mobile-sticky a {
-    min-height: 48px; border-radius: 999px;
-    display: grid; place-items: center;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 0.84rem; font-weight: 700;
-  }
-  .mobile-sticky a:first-child { background: var(--accent-dark); color: var(--white); }
-}
-@media (max-width: 480px) {
-  .nav { min-height: 64px; }
-  .brand-mark { width: 40px; height: 40px; }
-  .brand small { display: none; }
-  .brand strong { font-size: 0.98rem; }
-  .mobile-sticky a:last-child { background: var(--white); color: var(--midnight); }
-}
-</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -417,6 +104,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 </header>
 <main id="main">
   <section class="hero">
+    <picture>
+      <source media="(max-width: 980px)" srcset="/assets/hero-800.webp">
+      <img class="hero-img" src="/assets/hero-1448.webp" srcset="/assets/hero-1200.webp 1200w, /assets/hero-1448.webp 1448w" sizes="100vw" width="1448" height="1086" alt="" fetchpriority="high">
+    </picture>
     <div class="wrap hero-single">
       <p class="kicker">Owner-operated &middot; Indianapolis &amp; central Indiana</p>
       <h1>Junk removal in Indianapolis, priced from a photo.</h1>
@@ -518,7 +209,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
       <p class="section-label">Service Area</p>
       <h2>Indianapolis and nearby towns</h2>
       <p class="section-intro">Most jobs in Indianapolis can be scheduled within the week. Patrick also works in the towns below and across central Indiana &mdash; text your ZIP code to check timing. <a href="/service-area">Full service area</a></p>
-      <div class="coverage-primary" style="margin-top:24px">
+      <div class="coverage-primary coverage-spaced">
         <h3>Indianapolis<br>Marion County</h3>
         <p>Primary coverage. Most jobs in this area can be scheduled within the week.</p>
       </div>
@@ -536,7 +227,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     </div>
   </section>
 
-  <section class="section" id="quote" style="background:var(--white)">
+  <section class="section section-white" id="quote">
     <div class="wrap">
       <p class="section-label">Get a Price</p>
       <h2>Send Patrick photos for a price.</h2>
@@ -618,6 +309,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
     </div>
 
     <div>
+      <strong>Services</strong>
+      <a href="/furniture-removal">Furniture removal</a>
+      <a href="/appliance-pickup">Appliance pickup</a>
+      <a href="/mattress-removal">Mattress removal</a>
+      <a href="/service-area">Service area</a>
+    </div>
+
+    <div>
       <strong>Reach Patrick directly</strong>
       <a href="tel:+14633249549" data-placement="footer-contact-phone">(463) 324-9549</a>
       <a href="sms:+14633249549?body=Hi%20Patrick%2C%20I%20need%20a%20quote." data-placement="footer-contact-text">Text for a Quote</a>
@@ -637,58 +336,5 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   <a href="tel:+14633249549" data-placement="mobile-sticky-secondary">Call Now</a>
 </div>
 
-<script>
-(() => {
-  const toggle = document.querySelector('.menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  if (!toggle || !menu) return;
-  const setOpen = open => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
-    menu.hidden = !open;
-  };
-  toggle.addEventListener('click', () => setOpen(menu.hidden));
-  menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); }
-  });
-})();
-(() => {
-  const CTA_PATTERN = /^(sms|tel|mailto):/i;
-  function normalizeText(v) { return (v || "").replace(/\s+/g, " ").trim(); }
-  function getSectionId(node) {
-    const s = node.closest("section[id], header[id], footer[id]");
-    return s ? s.id : "global";
-  }
-  function getPlacement(node, sectionId) {
-    if (node.dataset.placement) return node.dataset.placement;
-    if (node.closest(".mobile-sticky")) return "mobile-sticky";
-    if (node.closest(".hero")) return "hero";
-    if (node.closest(".footer")) return "footer";
-    return sectionId || "global";
-  }
-  function emit(payload) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "cta_click", ...payload });
-    try { window.dispatchEvent(new CustomEvent("jps:cta_click", { detail: payload })); } catch (_) {}
-  }
-  document.addEventListener("click", (e) => {
-    const link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!link) return;
-    const href = link.getAttribute("href") || "";
-    if (!CTA_PATTERN.test(href)) return;
-    const section = getSectionId(link);
-    emit({
-      cta_type: href.split(":")[0].toLowerCase(),
-      cta_label: normalizeText(link.dataset.ctaLabel || link.textContent),
-      placement: getPlacement(link, section),
-      section,
-      destination: href.split("?")[0],
-      page_path: window.location.pathname || "/"
-    });
-  });
-})();
-
-</script>
 </body>
 </html>

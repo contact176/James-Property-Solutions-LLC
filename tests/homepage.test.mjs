@@ -4,7 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { contentPages } from '../scripts/content-pages.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+const css = await readFile(new URL('../assets/site.css', import.meta.url), 'utf8');
+const siteJs = await readFile(new URL('../assets/site.js', import.meta.url), 'utf8');
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const luminance = rgb => {
@@ -22,7 +23,7 @@ test('phone menu is a labelled, collapsed toggle with its own navigation', () =>
   assert.match(html, /<nav id="mobile-menu" class="wrap mobile-menu" aria-label="Mobile navigation" hidden>/);
   const menu = html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)[0];
   for (const href of ['#services', '/pricing-faq', '#area', '#quote', 'tel:+14633249549']) assert.ok(menu.includes(`href="${href}"`), href);
-  assert.match(html, /\.mobile-menu\[hidden\] \{ display: none; \}/);
+  assert.match(css, /\.mobile-menu\[hidden\] \{ display: none; \}/);
 });
 
 test('desktop header shows the phone number; skip link targets main content', () => {
@@ -69,8 +70,8 @@ test('every visible FAQ has a matching FAQPage entry', () => {
 
 test('menu script opens, closes on link click, and closes on Escape with focus returned', async () => {
   const { runInNewContext } = await import('node:vm');
-  const inline = html.match(/<script>\s*([\s\S]*?)<\/script>\s*<\/body>/)[1];
-  const menuScript = inline.slice(0, inline.indexOf('(() => {\n  const CTA_PATTERN') >= 0 ? inline.indexOf('(() => {\n  const CTA_PATTERN') : inline.indexOf('(() => {\r\n  const CTA_PATTERN'));
+  const menuScript = siteJs.slice(0, siteJs.indexOf('(() => {\n  const CTA_PATTERN'));
+  assert.ok(menuScript.includes('menu-toggle'));
   const listeners = {};
   const element = () => ({ attrs: {}, handlers: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(e, f) { this.handlers[e] = f; }, focus() { this.focused = true; } });
   const toggle = element(), menu = Object.assign(element(), { hidden: true });

@@ -1,8 +1,12 @@
-const origin = 'https://jamespropertysolution.com';
+import { origin, headAssets, siteHeader, siteFooter, smsQuote, tel, email } from './site-shell.mjs';
+
+const servicePrice = 'Single items start at $75 and full loads at $400. Patrick confirms your exact price from your photos before anything is scheduled.';
 
 export const contentPages = [
   {
     slug: 'furniture-removal',
+    service: 'Furniture removal',
+    price: servicePrice,
     title: 'Furniture Removal in Indianapolis',
     description: 'Furniture pickup and hauling in Indianapolis and surrounding central Indiana. Send Patrick photos, your ZIP code, and access details for a quote.',
     intro: 'Need a couch, table, dresser, or other bulky furniture removed? Send Patrick photos and a few details so he can confirm the scope and price before scheduling.',
@@ -13,6 +17,8 @@ export const contentPages = [
   },
   {
     slug: 'appliance-pickup',
+    service: 'Appliance pickup',
+    price: servicePrice,
     title: 'Appliance Pickup in Indianapolis',
     description: 'Pickup of disconnected, ready-to-haul appliances in Indianapolis and surrounding central Indiana. Request a quote with photos and access details.',
     intro: 'Patrick can quote pickup for appliances that are disconnected and ready to haul. Send photos and describe the appliance, its location, and the path to the truck.',
@@ -23,6 +29,8 @@ export const contentPages = [
   },
   {
     slug: 'mattress-removal',
+    service: 'Mattress removal',
+    price: servicePrice,
     title: 'Mattress Removal in Indianapolis',
     description: 'Mattress and box spring pickup in Indianapolis and surrounding central Indiana. Send photos and access details for a confirmed quote.',
     intro: 'To arrange mattress or box spring removal, send Patrick photos, your ZIP code, and where the items are located. He will confirm availability and the price before pickup.',
@@ -75,46 +83,101 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
 
+const jsonLd = data => `<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replace(/</g, '\\u003c')}\n</script>`;
+
+function pageShell({ title, description, canonical, robots, schema = [], body, page = '' }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(title)} | James Property Solutions LLC</title>
+<meta name="description" content="${escapeHtml(description)}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<link rel="canonical" href="${canonical}">\n` : ''}<meta property="og:type" content="website">
+<meta property="og:title" content="${escapeHtml(title)} | James Property Solutions LLC">
+<meta property="og:description" content="${escapeHtml(description)}">
+${canonical ? `<meta property="og:url" content="${canonical}">\n` : ''}${headAssets}
+${schema.map(jsonLd).join('\n')}
+</head>
+<body>
+${siteHeader({ page })}<main id="main" class="page-main">
+${body}
+</main>
+
+${siteFooter()}</body>
+</html>
+`;
+}
+
+const quoteAside = `<aside class="page-cta" aria-labelledby="ask-patrick">
+  <h2 id="ask-patrick">Ask Patrick for a price</h2>
+  <p>Send photos, your ZIP code, and access details. Patrick usually replies within 30 to 60 minutes and confirms the scope, price, and timing before work begins.</p>
+  <div class="quote-options">
+    <a class="btn btn-primary" href="sms:+14633249549" data-placement="page-cta-text">Text (463) 324-9549</a>
+    <a class="btn btn-outline" href="${tel}" data-placement="page-cta-call">Call Patrick</a>
+    <a class="btn btn-outline" href="mailto:${email}?subject=Junk%20removal%20quote%20request" data-placement="page-cta-email">Email photos</a>
+  </div>
+</aside>`;
+
 export function renderContentPage(page) {
   const url = `${origin}/${page.slug}`;
   const sections = page.sections.map(section => `<section class="content-section"${section.id ? ` id="${escapeHtml(section.id)}"` : ''}>
-    <h2>${escapeHtml(section.heading)}</h2>
-    ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('\n    ')}
-    ${section.places ? `<ul class="places">${section.places.map(place => `<li id="${escapeHtml(place.toLowerCase())}">${escapeHtml(place)}</li>`).join('')}</ul>` : ''}
-  </section>`).join('\n');
-  return `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(page.title)} | James Property Solutions LLC</title>
-  <meta name="description" content="${escapeHtml(page.description)}">
-  <link rel="canonical" href="${url}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${escapeHtml(page.title)} | James Property Solutions LLC">
-  <meta property="og:description" content="${escapeHtml(page.description)}">
-  <meta property="og:url" content="${url}">
-  <style>
-    :root{font-family:system-ui,sans-serif;color:#0a1a26;background:#fdfcf9;line-height:1.6}
-    *{box-sizing:border-box}body{margin:0}a{color:#15516c}a:focus-visible{outline:3px solid #15516c;outline-offset:4px}
-    .skip{position:absolute;left:-100vw;top:0;background:#fff;padding:.5rem}.skip:focus{left:1rem}
-    header,footer{background:#0a1a26;color:#fff}header a,footer a{color:#fff}
-    .wrap{max-width:68rem;margin:auto;padding:1.25rem}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center}
-    nav a{white-space:nowrap}.brand{font-weight:750;font-size:1.1rem;margin-right:auto;text-decoration:none}
-    main{max-width:50rem;margin:auto;padding:2rem 1.25rem 4rem}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:.4rem 0 1rem}
-    h2{font-size:1.4rem;line-height:1.25}.eyebrow{text-transform:uppercase;letter-spacing:.09em;color:#1f5f78;font-weight:700;font-size:.8rem}
-    .lead{font-size:1.15rem}.content-section{border-top:1px solid #d3e0e6;margin-top:2rem;padding-top:1rem}
-    .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem 1rem;padding-left:1.25rem}
-    .cta{background:#eaf2f6;border-radius:1rem;padding:1.25rem;margin-top:2.5rem}.cta a{display:inline-block;margin:.4rem 1rem .4rem 0}
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header><div class="wrap"><nav aria-label="Primary"><a class="brand" href="/">James Property Solutions LLC</a><a href="/furniture-removal"${page.slug === 'furniture-removal' ? ' aria-current="page"' : ''}>Furniture</a><a href="/appliance-pickup"${page.slug === 'appliance-pickup' ? ' aria-current="page"' : ''}>Appliances</a><a href="/mattress-removal"${page.slug === 'mattress-removal' ? ' aria-current="page"' : ''}>Mattresses</a><a href="/service-area"${page.slug === 'service-area' ? ' aria-current="page"' : ''}>Service area</a><a href="/pricing-faq"${page.slug === 'pricing-faq' ? ' aria-current="page"' : ''}>Pricing &amp; FAQ</a></nav></div></header>
-  <main id="main"><p class="eyebrow">${escapeHtml(page.eyebrow || 'Indianapolis and central Indiana')}</p><h1>${escapeHtml(page.title)}</h1><p class="lead">${escapeHtml(page.intro)}</p>${sections}
-    <aside class="cta"><h2>Ask Patrick for a quote</h2><p>Send photos, your ZIP code, and access details. Patrick usually replies within 30 to 60 minutes and confirms the scope, price, and timing before work begins.</p><a href="sms:+14633249549">Text (463) 324-9549</a><a href="tel:+14633249549">Call Patrick</a><a href="mailto:contact@jamespropertysolution.com?subject=Junk%20removal%20quote%20request">Email photos</a></aside>
-  </main>
-  <footer><div class="wrap"><p>James Property Solutions LLC · Indianapolis, Indiana</p><p><a href="/">Home</a> · <a href="/service-area">Service area</a> · <a href="mailto:contact@jamespropertysolution.com">Contact</a> · <a href="/pricing-faq#terms">Pricing &amp; terms</a> · <a href="/privacy">Privacy policy</a></p></div></footer>
-</body>
-</html>\n`;
+  <h2>${escapeHtml(section.heading)}</h2>
+  ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('\n  ')}
+  ${section.places ? `<ul class="places">${section.places.map(place => `<li id="${escapeHtml(place.toLowerCase())}">${escapeHtml(place)}</li>`).join('')}</ul>` : ''}
+</section>`).join('\n');
+  const schema = [{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: page.title, item: url },
+    ],
+  }];
+  if (page.service) schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: page.service,
+    serviceType: page.service,
+    description: page.description,
+    url,
+    provider: { '@id': `${origin}/#business` },
+    areaServed: 'Indianapolis and central Indiana',
+  });
+  return pageShell({
+    title: page.title, description: page.description, canonical: url, schema, page: page.slug,
+    body: `<nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${escapeHtml(page.title)}</li></ol></nav>
+<p class="section-label">${escapeHtml(page.eyebrow || 'Indianapolis and central Indiana')}</p>
+<h1>${escapeHtml(page.title)}</h1>
+<p class="lead">${escapeHtml(page.intro)}</p>
+${page.price ? `<p class="page-price">${escapeHtml(page.price)}</p>\n` : ''}${sections}
+${quoteAside}`,
+  });
+}
+
+// Served by Cloudflare for any unknown URL (wrangler.jsonc: not_found_handling "404-page"), with status 404.
+export function renderNotFoundPage() {
+  return pageShell({
+    title: 'Page not found',
+    description: 'This page does not exist. Text Patrick a photo for a junk removal price, or go back to the James Property Solutions homepage.',
+    robots: 'noindex',
+    body: `<p class="section-label">Page not found</p>
+<h1>That page isn&rsquo;t here.</h1>
+<p class="lead">The link may be old or mistyped. You can still get a price: text Patrick a photo of what needs to go.</p>
+<div class="quote-options">
+  <a class="btn btn-primary" href="${smsQuote}" data-placement="404-text">Text a Photo for a Price</a>
+  <a class="btn btn-outline" href="${tel}" data-placement="404-call">Call (463) 324-9549</a>
+</div>
+<section class="content-section">
+  <h2>Popular pages</h2>
+  <ul class="places">
+    <li><a href="/">Home</a></li>
+    <li><a href="/pricing-faq">Pricing &amp; FAQ</a></li>
+    <li><a href="/service-area">Service area</a></li>
+    <li><a href="/furniture-removal">Furniture removal</a></li>
+    <li><a href="/appliance-pickup">Appliance pickup</a></li>
+    <li><a href="/mattress-removal">Mattress removal</a></li>
+  </ul>
+</section>`,
+  });
 }

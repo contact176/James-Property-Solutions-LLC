@@ -49,7 +49,7 @@ Regression tests use mocked API responses and do not create production leads,
 send SMS, or accept real quotes. Check the live page and external JavaScript
 after deployment. Full SMS verification requires a controlled real phone test.
 
-`scripts/build-site.mjs` copies only four public assets to `dist/`. A generated
+`scripts/build-site.mjs` publishes only the files it lists (see `docs/site-build.md`). A generated
 `.assetsignore` allowlist excludes any stale files. Development files and the
 local-only lead finder are not public assets. Build before deploying with
 `npx wrangler deploy`; preserve this allowlist when adding tooling.
