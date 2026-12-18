@@ -71,6 +71,27 @@
     children.forEach(function (child) { container.appendChild(child); });
   }
 
+  // A photo that comes out one flat colour is either blank or blocked by the browser's privacy
+  // settings (some browsers hand back a white canvas). Either way the AI would see nothing.
+  function looksBlank(canvas) {
+    try {
+      var probe = document.createElement('canvas');
+      probe.width = 24; probe.height = 24;
+      var ctx = probe.getContext('2d');
+      ctx.drawImage(canvas, 0, 0, 24, 24);
+      var px = ctx.getImageData(0, 0, 24, 24).data;
+      var min = 255, max = 0;
+      for (var i = 0; i < px.length; i += 4) {
+        var lum = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000;
+        if (lum < min) min = lum;
+        if (lum > max) max = lum;
+      }
+      return max - min < 6;
+    } catch (e) {
+      return true;
+    }
+  }
+
   // Resize in the browser: smaller uploads, faster AI, and the copy drops GPS and other photo metadata.
   function shrink(file) {
     if (!window.createImageBitmap) return Promise.reject(new Error('unsupported'));
@@ -81,6 +102,7 @@
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
       canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       if (bitmap.close) bitmap.close();
+      if (looksBlank(canvas)) return Promise.reject(new Error('blank'));
       return new Promise(function (resolve, reject) {
         canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('encode')); }, 'image/jpeg', 0.82);
       });
@@ -145,8 +167,10 @@
         return shrink(file).then(function (blob) {
           photos.push(blob);
           previews.appendChild(el('img', { src: URL.createObjectURL(blob), alt: 'Selected photo ' + photos.length }));
-        }, function () {
-          showError('photos', 'One photo could not be read. Try taking it again or using a JPG.');
+        }, function (error) {
+          showError('photos', error && error.message === 'blank'
+            ? 'A photo came out blank in this browser. Try another photo or browser, or text your photos to Patrick at (463) 465-6704.'
+            : 'One photo could not be read. Try taking it again or using a JPG.');
         });
       })).then(function () { submit.disabled = false; });
     });
@@ -201,7 +225,7 @@
     });
   }
 
-  window.JPSQuote = { validate: validate, renderResult: renderResult, phoneDigits: phoneDigits, smsLink: smsLink };
+  window.JPSQuote = { validate: validate, renderResult: renderResult, phoneDigits: phoneDigits, smsLink: smsLink, looksBlank: looksBlank };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

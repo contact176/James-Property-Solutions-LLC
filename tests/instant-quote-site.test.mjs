@@ -138,3 +138,19 @@ test('browser script: results render as text with a prefilled booking text', asy
   assert.match(box.textContent, /Patrick will price this one himself/);
   assert.doesNotMatch(box.textContent, /\$175/);
 });
+
+test('browser script: blank or unreadable photos are caught before upload', async () => {
+  const { window, document } = await loadScript('__TURNSTILE_SITEKEY__');
+  const canvasWith = (pixels) => {
+    document.createElement = (tag) => (tag === 'canvas'
+      ? { width: 0, height: 0, getContext: () => ({ drawImage() {}, getImageData: (x, y, w, h) => ({ data: pixels(w * h) }) }) }
+      : { children: [], attrs: {}, appendChild() {}, setAttribute() {} });
+    return {};
+  };
+  const flat = (n) => new Uint8ClampedArray(n * 4).fill(250);
+  const varied = (n) => Uint8ClampedArray.from({ length: n * 4 }, (_, i) => (i * 37) % 256);
+  assert.equal(window.JPSQuote.looksBlank(canvasWith(flat)), true, 'one flat colour is blank');
+  assert.equal(window.JPSQuote.looksBlank(canvasWith(varied)), false, 'a real picture is not');
+  document.createElement = () => ({ getContext: () => ({ drawImage() {}, getImageData() { throw new Error('blocked'); } }) });
+  assert.equal(window.JPSQuote.looksBlank({}), true, 'a browser that blocks reading counts as blank');
+});
