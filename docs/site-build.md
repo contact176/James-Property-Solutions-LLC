@@ -41,7 +41,7 @@ already sends HSTS, keep only one source.
 
 ## Release checks
 
-1. `node --test`
+1. `node --test --test-concurrency=1` (one file at a time; several test files rebuild `dist/` and race in parallel)
 2. `node scripts/identity-consistency-guard.mjs --strict --local-only`
 3. `npx --yes wrangler@4.156.0 deploy --dry-run`
 4. `wrangler dev`, then check: `/` and the six content pages return 200; the seven city

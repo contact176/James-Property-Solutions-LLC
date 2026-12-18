@@ -25,7 +25,8 @@ jobs:
           node-version: "20"
 
       - name: Run regression tests
-        run: node --test
+        # One test file at a time: several files rebuild dist/ and would race in parallel.
+        run: node --test --test-concurrency=1
 
       - name: Build public assets
         run: node scripts/build-site.mjs
