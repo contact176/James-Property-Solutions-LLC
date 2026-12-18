@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { contentPages } from '../scripts/content-pages.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-const css = await readFile(new URL('../assets/site.css', import.meta.url), 'utf8');
+const css = await readFile(new URL('../assets/haulroost.css', import.meta.url), 'utf8');
 const siteJs = await readFile(new URL('../assets/site.js', import.meta.url), 'utf8');
 
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -18,55 +18,35 @@ const contrast = (a, b) => {
 };
 const token = name => css.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`))[1];
 
-test('phone menu is a labelled, collapsed toggle with its own navigation', () => {
-  assert.match(html, /<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">/);
-  assert.match(html, /<nav id="mobile-menu" class="wrap mobile-menu" aria-label="Mobile navigation" hidden>/);
-  const menu = html.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/)[0];
-  for (const href of ['#services', '/pricing-faq', '#area', '#quote', 'tel:+14634656704']) assert.ok(menu.includes(`href="${href}"`), href);
-  assert.match(css, /\.mobile-menu\[hidden\] \{ display: none; \}/);
-});
-
-test('desktop header shows the phone number; skip link targets main content', () => {
-  assert.match(html, /<a class="nav-phone" href="tel:\+14634656704"[^>]*>\(463\) 465-6704<\/a>/);
+test('Haulroost navigation and all service cards reach real destinations', () => {
+  assert.match(html, /aria-expanded="false" aria-label="Menu" aria-controls="navigation"/);
+  assert.match(html, /<nav id="navigation" aria-label="Primary navigation">/);
   assert.match(html, /<a class="skip-link" href="#main">/);
-  assert.match(html, /<main id="main">/);
-  assert.match(css, /a:focus-visible, button:focus-visible, summary:focus-visible \{ outline: 3px solid/);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
+  assert.equal((html.match(/class="service-card" href="#quote"/g) || []).length, 6);
+  assert.match(html, /class="call" href="tel:\+14634656704"/);
 });
 
-test('text and button colours meet WCAG AA contrast (4.5:1)', () => {
-  const paper = token('paper'), white = token('white'), accentDark = token('accent-dark'), slate = token('slate');
-  assert.ok(contrast(accentDark, paper) >= 4.5, 'section labels on paper');
-  assert.ok(contrast('#FFFFFF', accentDark) >= 4.5, 'white text on primary buttons');
-  assert.ok(contrast(slate, white) >= 4.5, 'body text on white');
-  assert.match(css, /\.btn-primary \{ background: var\(--accent-dark\)/);
-  assert.match(css, /\.mobile-sticky a:first-child \{ background: var\(--accent-dark\)/);
-  // Light text colours are only used on dark backgrounds (hero, how-it-works band, footer).
-  assert.doesNotMatch(css, /#F3B18E/);
-  assert.match(css, /\.how \{ background: var\(--marine\); color: var\(--white\);/);
+test('homepage retains the confirmed service area, brand, steps and accessible color contrast', async () => {
+  const places = contentPages.find(page => page.slug === 'service-area').sections.flatMap(section => section.places || []);
+  for (const town of ['Indianapolis', ...places]) assert.ok(html.includes(town), town);
+  const order = ['class="hero"', 'class="assure"', 'id="services"', 'id="how"', 'id="area"', 'id="faq"', 'id="quote"'].map(key => html.indexOf(key));
+  assert.ok(order.every((v, i) => v > 0 && (!i || v > order[i - 1])));
+  for (const step of ['Describe the job', 'Confirm the plan', 'Enjoy the space']) assert.ok(html.includes(`<h3>${step}</h3>`));
+  for (const fact of ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']) assert.ok(html.includes(fact));
+  assert.ok(contrast(token('pine'), token('lime')) >= 4.5);
+  assert.ok(contrast(token('ink'), '#FFFFFF') >= 4.5);
+  assert.match(css, /url\("\/assets\/haulroost.png"\)/);
+  const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
+  assert.ok(redirects.includes('/desk https://haulroost.peachy-moon-3512.chatgpt.site/desk 302'));
 });
 
-test('trust strip lists only confirmed facts', () => {
-  const strip = html.match(/<ul class="trust-list">([\s\S]*?)<\/ul>/)[1];
-  const items = [...strip.matchAll(/<li>([^<]+)<\/li>/g)].map(m => m[1]);
-  assert.deepEqual(items, ['Owner-operated', 'Price before pickup', 'Veteran-owned', 'Cash, card, or app payments']);
-});
-
-test('service-area chips match the service-area page and have no empty rows', () => {
-  const towns = [...html.match(/<ul class="town-list"[\s\S]*?<\/ul>/)[0].matchAll(/<li(?: class="town-home")?>([^<]+)<\/li>/g)].map(m => m[1]).filter(t => t !== 'Indianapolis').sort();
-  assert.match(html, /<li class="town-home">Indianapolis<\/li>/);
-  const places = contentPages.find(page => page.slug === 'service-area').sections.flatMap(section => section.places || []).sort();
-  assert.deepEqual(towns, places);
-  assert.doesNotMatch(html, /market-row|agent referrals|Pressure washing/);
-});
-
-test('every visible FAQ has a matching FAQPage entry', () => {
-  const visible = [...html.matchAll(/<summary class="faq-q">([^<]+)<\/summary>/g)].map(m => m[1].replace(/&rsquo;/g, '’'));
-  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">\s*(\{\s*"@context": "https:\/\/schema.org",\s*"@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
-  assert.equal(schema.mainEntity.length, visible.length);
-  for (const question of ['How do I pay?', 'Can I cancel or reschedule?', 'What happens to the items you haul away?']) {
-    assert.ok(visible.includes(question), question);
-    assert.ok(schema.mainEntity.some(entry => entry.name === question), question);
-  }
+test('visible Haulroost FAQs match the structured data', () => {
+  const questions = [...html.matchAll(/<summary>([^<]+)<svg/g)].map(match => match[1]);
+  const schema = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).find(object => object['@type'] === 'FAQPage');
+  assert.equal(questions.length, 5);
+  assert.deepEqual(schema.mainEntity.map(question => question.name), questions);
 });
 
 test('menu script opens, closes on link click, and closes on Escape with focus returned', async () => {
@@ -89,16 +69,4 @@ test('menu script opens, closes on link click, and closes on Escape with focus r
   toggle.handlers.click();
   listeners.keydown({ key: 'Escape' });
   assert.equal(menu.hidden, true); assert.equal(toggle.focused, true);
-});
-
-test('how-it-works comes right after the trust strip and is a real ordered sequence', () => {
-  const order = ['class="trust-strip"', 'id="how"', 'id="services"', 'id="area"', 'id="quote"', 'id="faq"'].map(m => html.indexOf(m));
-  assert.ok(order.every((v, i) => v > 0 && (i === 0 || v > order[i - 1])), `section order ${order}`);
-  const steps = html.match(/<ol class="how-steps">([\s\S]*?)<\/ol>/)[1];
-  assert.deepEqual([...steps.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m => m[1]), ['Text a photo', 'Get a price', 'Patrick hauls it']);
-});
-
-test('no all-caps label sits above section headings, and headings have no trailing period', () => {
-  assert.doesNotMatch(html, /section-label|class="kicker"/);
-  for (const m of html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)) assert.doesNotMatch(m[1], /\.$/, m[1]);
 });

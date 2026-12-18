@@ -7,19 +7,15 @@ where they differ: `/assets/quote-form.js` is intentionally no longer published 
 
 - `index.html` is the hand-written homepage. The other pages are generated from
   `contentPages` in `scripts/content-pages.mjs`.
-- `scripts/site-shell.mjs` is the single source for the top bar, header, phone menu,
-  footer, sticky phone bar and shared `<head>` tags. The homepage carries a copy of the
-  same blocks; `tests/site-shell.test.mjs` fails if that copy drifts. To change the
-  header or footer, edit `site-shell.mjs`, then paste `siteHeader({ home: true })` /
-  `siteFooter()` output into `index.html`.
-- All styles are in `assets/site.css` and all scripts in `assets/site.js` (phone menu and
-  `cta_click` events). Pages contain no inline CSS or JS, so the CSP can be strict.
+- The homepage uses the Haulroost header, footer and hero from the original site. Edit its markup in `index.html`, its styles in `assets/haulroost.css`, and its navigation and service selection in `assets/haulroost.js`.
+- The secondary pages use the business navigation, footer and metadata from `scripts/site-shell.mjs` and styles from `assets/site.css`. Shared contact analytics use `assets/site.js`.
+- The homepage photo form uses `assets/instant-quote.js` and the existing same-origin `/api/quote` endpoint. Website photo quotes appear in the JPS admin. Team login goes through `/desk` to the original Haulroost owner workspace, which retains its own sign-in and job records.
 - `scripts/build-site.mjs` copies or generates every public file into `dist/` from one
   list and writes the same list as the `.assetsignore` allowlist. A new public file must
   be added to that list or it will not be deployed.
 - Generated files: the content pages, `404.html` (branded, `noindex`; served for any
   unknown URL with status 404 via `not_found_handling` in `wrangler.jsonc`),
-  `_redirects` (the seven retired city URLs) and `_headers`.
+  `_redirects` (the seven retired city URLs and the team desk handoff) and `_headers`.
 
 ## Images
 
@@ -27,7 +23,8 @@ where they differ: `/assets/quote-form.js` is intentionally no longer published 
 Rerun it only when `jps-hero-truck.jpg` or the logo changes. It needs `sharp`, which is
 not a dependency here; it loads `../node_modules/sharp` by default.
 
-- Hero: WebP at 800, 1200 and 1448 px, quality 50, metadata stripped. Phones (≤980 px)
+- The Haulroost hero uses the original PNG and a 1000-pixel JPEG of the same image at viewport widths through 640 pixels. The matching image is preloaded.
+- Legacy JPS hero assets: WebP at 800, 1200 and 1448 px, quality 50, metadata stripped. Phones (≤980 px)
   always get the 800 px file (about 100 KB); desktops get 1200 or 1448 px.
 - `favicon.svg`, `apple-touch-icon.png` (180 px), `logo-512.png` (schema logo) and
   `og-image.jpg` (1200×630 link preview).

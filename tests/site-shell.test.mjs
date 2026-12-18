@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { siteHeader, siteFooter } from '../scripts/site-shell.mjs';
+import { siteFooter } from '../scripts/site-shell.mjs';
 
 const site = new URL('../', import.meta.url);
 const dist = new URL('../dist/', import.meta.url);
@@ -12,22 +12,30 @@ const home = (await readFile(new URL('index.html', site), 'utf8')).replace(/\r\n
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build-site.mjs', site))], { cwd: fileURLToPath(site), stdio: 'pipe' });
 const pages = (await readdir(dist)).filter(file => file.endsWith('.html'));
 
-test('homepage header and footer match the shared shell exactly', () => {
-  assert.ok(home.includes(siteHeader({ home: true })), 'index.html header drifted from scripts/site-shell.mjs');
-  assert.ok(home.includes(siteFooter()), 'index.html footer drifted from scripts/site-shell.mjs');
+test('content pages use the business shell and the homepage uses the Haulroost shell', async () => {
+  assert.ok(home.includes('alt=""/>Haulroost</a>'));
+  assert.ok(home.includes('Junk removal by James Property Solutions LLC'));
+  for (const file of pages.filter(name => name !== 'index.html')) {
+    assert.ok((await read(file)).includes(siteFooter()), file);
+  }
 });
 
-test('every page uses the shared stylesheet, script, icons and share image, with no inline CSS or JS', async () => {
+test('every page publishes its stylesheet, navigation, share image and CSP-compatible markup', async () => {
   assert.ok(pages.length >= 8);
   for (const file of pages) {
     const html = await read(file);
-    assert.match(html, /<link rel="stylesheet" href="\/assets\/site\.css\?v=[0-9a-f]{10}">/, file);
+    const homepage = file === 'index.html';
+    const stylesheet = homepage ? 'haulroost' : 'site';
+    assert.match(html, new RegExp(`/assets/${stylesheet}\\.css\\?v=[0-9a-f]{10}"`), file);
     assert.match(html, /<script src="\/assets\/site\.js\?v=[0-9a-f]{10}" defer><\/script>/, file);
-    for (const tag of [
-      '<link rel="icon" href="/assets/favicon.svg"', '<meta property="og:image" content="https://jamespropertysolution.com/assets/og-image.jpg">',
-      'class="menu-toggle"', 'class="mobile-sticky"', 'href="/privacy"']) assert.ok(html.includes(tag), `${file}: ${tag}`);
-    assert.doesNotMatch(html, /<style|style="|<script>|\son[a-z]+="/i, `${file} has inline CSS or JS, which the CSP would block`);
-    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+    const icon = homepage ? 'haulroost-mark.svg' : 'favicon.svg';
+    const menu = homepage ? 'aria-controls="navigation"' : 'class="menu-toggle"';
+    for (const tag of [`<link rel="icon" href="/assets/${icon}"`, menu,
+      '<meta property="og:image" content="https://jamespropertysolution.com/assets/og-image.jpg">', 'href="/privacy"']) {
+      assert.ok(html.includes(tag), `${file}: ${tag}`);
+    }
+    assert.doesNotMatch(html, /<style|style="|<script>|\son[a-z]+="/i);
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   }
 });
 
@@ -64,15 +72,16 @@ test('security headers are generated and every referenced asset is published', a
   assert.doesNotMatch(ignore, /quote-form/);
 });
 
-test('phones get the small hero image; the hero image loads with high priority', () => {
-  assert.match(home, /<source media="\(max-width: 980px\)" srcset="\/assets\/hero-800\.webp">/);
-  assert.match(home, /<img class="hero-img"[^>]*fetchpriority="high"/);
-  assert.match(home, /<img class="hero-img"[^>]*width="1448" height="1086"/);
+test('phones preload the matching small Haulroost hero; desktop preloads the original', async () => {
+  const css = await read('assets/haulroost.css');
+  for (const [asset, media] of [['haulroost-mobile.jpg', 'max-width: 640px'], ['haulroost.png', 'min-width: 641px']]) {
+    assert.ok(home.includes(`href="/assets/${asset}" media="(${media})" fetchpriority="high"`));
+    assert.ok(css.includes(`url("/assets/${asset}")`));
+  }
 });
 
-test('logo link is named by its visible text (voice control and screen readers agree)', () => {
-  const brand = home.match(/<a href="\/" class="brand"[^>]*>[\s\S]*?<\/a>/)[0];
-  assert.doesNotMatch(brand, /aria-label=/, 'no label that differs from the visible text');
-  assert.match(brand, /<span class="brand-mark" aria-hidden="true">JPS<\/span>/);
-  assert.match(brand, /<strong>James Property Solutions LLC<\/strong>/);
+test('logo links use their visible brand name as the accessible name', () => {
+  const brands = [...home.matchAll(/<a class="brand" href="\/">(.*?)<\/a>/g)];
+  assert.equal(brands.length, 2);
+  for (const [, content] of brands) assert.match(content, /<img [^>]*alt=""\/>Haulroost$/);
 });

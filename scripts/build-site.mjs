@@ -12,6 +12,8 @@ await mkdir(new URL('assets/', output), { recursive: true });
 // which also keeps stale files from an earlier build out of a deploy.
 const copied = [
   'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
+  'assets/haulroost.css', 'assets/haulroost.js', 'assets/haulroost-mark.svg',
+  'assets/haulroost.png', 'assets/haulroost-mobile.jpg', 'assets/haulroost-dm.ttf', 'assets/haulroost-font-license.txt',
   'assets/site.css', 'assets/site.js', 'assets/instant-quote.js',
   'assets/hero-800.webp', 'assets/hero-1200.webp', 'assets/hero-1448.webp',
   'assets/favicon.svg', 'assets/apple-touch-icon.png', 'assets/logo-512.png', 'assets/og-image.jpg',
@@ -33,6 +35,7 @@ const generated = {
   ...Object.fromEntries(contentPages.map(page => [`${page.slug}.html`, renderContentPage(page)])),
   '404.html': renderNotFoundPage(),
   _redirects: [
+    '/desk https://haulroost.peachy-moon-3512.chatgpt.site/desk 302',
     '/fishers-junk-removal /service-area#fishers 301',
     '/brownsburg-junk-removal /service-area#brownsburg 301',
     '/speedway-junk-removal /service-area#speedway 301',
@@ -60,7 +63,7 @@ const generated = {
   ].join('\n'),
 };
 // Code files get a content hash in their links, so a release is not hidden behind the 1-day asset cache.
-for (const file of ['assets/site.css', 'assets/site.js', 'assets/instant-quote.js']) {
+for (const file of ['assets/site.css', 'assets/site.js', 'assets/instant-quote.js', 'assets/haulroost.css', 'assets/haulroost.js']) {
   const version = createHash('sha256').update(await readFile(new URL(file, root))).digest('hex').slice(0, 10);
   for (const page of Object.keys(generated).filter((name) => name.endsWith('.html'))) {
     generated[page] = generated[page].split(`/${file}"`).join(`/${file}?v=${version}"`);
