@@ -33,8 +33,8 @@ export function siteHeader({ home = false, page = '' } = {}) {
   </div>
 <header class="header" id="top">
   <div class="wrap nav">
-    <a href="/" class="brand" aria-label="James Property Solutions LLC home">
-      <span class="brand-mark">JPS</span>
+    <a href="/" class="brand">
+      <span class="brand-mark" aria-hidden="true">JPS</span>
       <span>
         <strong>James Property Solutions LLC</strong>
         <small>Junk Hauling + Property Cleanouts</small>

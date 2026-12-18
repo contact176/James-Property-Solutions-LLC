@@ -136,10 +136,26 @@
         'error-callback': function () { token = ''; }
       });
     };
-    var script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=jpsTurnstileReady';
-    script.async = true;
-    document.head.appendChild(script);
+    // The spam check is heavy (about 1.4 MB and seconds of phone CPU), so it loads only when the
+    // visitor gets near the form or touches it, not for everyone who opens the page.
+    var turnstileRequested = false;
+    function loadTurnstile() {
+      if (turnstileRequested) return;
+      turnstileRequested = true;
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=jpsTurnstileReady';
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    ['focusin', 'pointerdown', 'change'].forEach(function (type) { form.addEventListener(type, loadTurnstile); });
+    if (window.IntersectionObserver) {
+      var watcher = new window.IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) { watcher.disconnect(); loadTurnstile(); }
+      }, { rootMargin: '1200px 0px' });
+      watcher.observe(form);
+    } else {
+      loadTurnstile();
+    }
 
     function showError(field, message) {
       var node = document.getElementById('q-' + field + '-error');

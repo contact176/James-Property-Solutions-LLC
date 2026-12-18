@@ -54,7 +54,7 @@ test('form fields are labelled and the script is published', async () => {
   for (const id of ['q-photos', 'q-name', 'q-phone', 'q-address', 'q-description']) assert.match(html, new RegExp(`<label for="${id}">`), id);
   assert.match(html, /<form class="quote-form" id="quote-form" data-sitekey="[^"]+" novalidate hidden>/);
   assert.match(html, /name="consent" type="checkbox" value="yes" required/);
-  assert.match(html, /<script src="\/assets\/instant-quote\.js" defer><\/script>/);
+  assert.match(html, /<script src="\/assets\/instant-quote\.js\?v=[0-9a-f]{10}" defer><\/script>/);
   assert.match(html, /href="sms:\+14634656704/, 'text option stays available');
   const ignore = await read('dist/.assetsignore');
   assert.match(ignore, /!\/assets\/instant-quote\.js/);

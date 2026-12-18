@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { contentPages, renderContentPage, renderNotFoundPage } from './content-pages.mjs';
 
@@ -53,9 +54,18 @@ const generated = {
     "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
     '/assets/*',
     '  Cache-Control: public, max-age=86400',
+    // Code files are linked with ?v=<content hash>, so each release has new URLs and a long cache is safe.
+    ...['site.css', 'site.js', 'instant-quote.js'].flatMap((file) => [`/assets/${file}`, '  ! Cache-Control', '  Cache-Control: public, max-age=31536000, immutable']),
     '',
   ].join('\n'),
 };
+// Code files get a content hash in their links, so a release is not hidden behind the 1-day asset cache.
+for (const file of ['assets/site.css', 'assets/site.js', 'assets/instant-quote.js']) {
+  const version = createHash('sha256').update(await readFile(new URL(file, root))).digest('hex').slice(0, 10);
+  for (const page of Object.keys(generated).filter((name) => name.endsWith('.html'))) {
+    generated[page] = generated[page].split(`/${file}"`).join(`/${file}?v=${version}"`);
+  }
+}
 for (const [file, body] of Object.entries(generated)) await writeFile(new URL(file, output), body);
 
 const published = [...copied, ...Object.keys(generated)];

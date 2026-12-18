@@ -21,7 +21,9 @@ test('every page uses the shared stylesheet, script, icons and share image, with
   assert.ok(pages.length >= 8);
   for (const file of pages) {
     const html = await read(file);
-    for (const tag of ['<link rel="stylesheet" href="/assets/site.css">', '<script src="/assets/site.js" defer></script>',
+    assert.match(html, /<link rel="stylesheet" href="\/assets\/site\.css\?v=[0-9a-f]{10}">/, file);
+    assert.match(html, /<script src="\/assets\/site\.js\?v=[0-9a-f]{10}" defer><\/script>/, file);
+    for (const tag of [
       '<link rel="icon" href="/assets/favicon.svg"', '<meta property="og:image" content="https://jamespropertysolution.com/assets/og-image.jpg">',
       'class="menu-toggle"', 'class="mobile-sticky"', 'href="/privacy"']) assert.ok(html.includes(tag), `${file}: ${tag}`);
     assert.doesNotMatch(html, /<style|style="|<script>|\son[a-z]+="/i, `${file} has inline CSS or JS, which the CSP would block`);
@@ -56,7 +58,7 @@ test('security headers are generated and every referenced asset is published', a
   const ignore = await read('.assetsignore');
   for (const file of pages) {
     const html = await read(file);
-    for (const m of html.matchAll(/(?:href|src|srcset)="(\/assets\/[^"\s]+)/g)) assert.ok(ignore.includes(`!${m[1]}\n`), `${file} references unpublished ${m[1]}`);
+    for (const m of html.matchAll(/(?:href|src|srcset)="(\/assets\/[^"\s?]+)/g)) assert.ok(ignore.includes(`!${m[1]}\n`), `${file} references unpublished ${m[1]}`);
     for (const m of html.matchAll(/(\/assets\/hero-\d+\.webp)/g)) assert.ok(ignore.includes(`!${m[1]}\n`), m[1]);
   }
   assert.doesNotMatch(ignore, /quote-form/);
@@ -66,4 +68,11 @@ test('phones get the small hero image; the hero image loads with high priority',
   assert.match(home, /<source media="\(max-width: 980px\)" srcset="\/assets\/hero-800\.webp">/);
   assert.match(home, /<img class="hero-img"[^>]*fetchpriority="high"/);
   assert.match(home, /<img class="hero-img"[^>]*width="1448" height="1086"/);
+});
+
+test('logo link is named by its visible text (voice control and screen readers agree)', () => {
+  const brand = home.match(/<a href="\/" class="brand"[^>]*>[\s\S]*?<\/a>/)[0];
+  assert.doesNotMatch(brand, /aria-label=/, 'no label that differs from the visible text');
+  assert.match(brand, /<span class="brand-mark" aria-hidden="true">JPS<\/span>/);
+  assert.match(brand, /<strong>James Property Solutions LLC<\/strong>/);
 });
