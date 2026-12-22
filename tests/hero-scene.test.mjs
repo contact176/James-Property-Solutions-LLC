@@ -5,8 +5,10 @@ import { heroSceneSvg } from '../scripts/hero-scene.mjs';
 
 const scene = heroSceneSvg();
 
-test('the hero scene is one self-contained SVG on a 1440 x 760 canvas', () => {
-  assert.match(scene, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 1440 760"/);
+test('the hero scene is one self-contained SVG, wide enough for 1920 px screens without zooming', () => {
+  assert.match(scene, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="-480 0 1920 760"/);
+  assert.match(scene, /<rect x="-480" width="1920" height="760" fill="url\(#scene-sky\)"\/>/, 'sky reaches the left edge');
+  for (const band of ['scene-field', 'scene-rows', 'scene-lawn']) assert.match(scene, new RegExp(`<path d="M-480 [^"]+" fill="url\\(#${band}\\)"`), band);
   assert.match(scene, /<\/svg>\n$/);
   assert.doesNotMatch(scene, /<text\b/, 'no lettering in the picture');
   assert.doesNotMatch(scene, /<image\b|href=|url\(\s*["']?(?:https?:|\/|data:)/i, 'no external or embedded files');

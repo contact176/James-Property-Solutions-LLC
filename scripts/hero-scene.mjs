@@ -1,6 +1,7 @@
 // Homepage hero scene: a drawn Indiana house with the JPS pickup (lime logo on the door) in the drive.
-// One self-contained SVG: no text, no external files. The left ~55% is calm sky so the headline sits
-// on it; phones crop to the right (house and truck). Design: docs/superpowers/specs/2026-12-22-illustrated-hero-design.md
+// One self-contained SVG: no text, no external files. The canvas runs from x -480 to 1440: the left is
+// calm sky and fields for the headline (wide screens see all of it, 1440 px screens crop it), and
+// phones crop to the right (house and truck). Design: docs/superpowers/specs/2026-12-22-illustrated-hero-design.md
 //   node scripts/hero-scene.mjs   writes assets/hero-scene.svg (tests/hero-scene.test.mjs checks it matches)
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -49,17 +50,17 @@ export function heroSceneSvg() {
     + '<pattern id="scene-rows" width="22" height="8" patternUnits="userSpaceOnUse"><path d="M0 7H22" stroke="#A3C276" stroke-width="2"/></pattern>'
     + '</defs>';
 
-  const sky = '<rect width="1440" height="760" fill="url(#scene-sky)"/>'
+  const sky = '<rect x="-480" width="1920" height="760" fill="url(#scene-sky)"/>'
     + '<circle cx="1190" cy="168" r="150" fill="url(#scene-glow)"/>'
     + `<circle cx="1190" cy="168" r="68" fill="${C.sun}"/>`
     + '<g fill="#fff" opacity=".85"><ellipse cx="930" cy="118" rx="90" ry="15"/><ellipse cx="985" cy="104" rx="52" ry="16"/><ellipse cx="1330" cy="250" rx="80" ry="13"/><ellipse cx="1060" cy="300" rx="60" ry="10"/></g>'
     + `<g fill="none" stroke="${C.slate}" stroke-width="2.4" stroke-linecap="round"><path d="M1040 210q8-8 15 0q7-8 15 0"/><path d="M1085 186q6-6 11 0q6-6 11 0"/><path d="M1015 240q5-5 10 0q5-5 10 0"/></g>`;
 
-  const land = '<path d="M0 596Q360 584 720 590T1440 588V640H0Z" fill="url(#scene-field)"/>'
-    + '<path d="M0 600Q360 588 720 594T1440 592V640H0Z" fill="url(#scene-rows)" opacity=".7"/>'
-    + circles(C.far, [[40, 588, 13], [62, 584, 17], [88, 590, 11], [210, 586, 15], [232, 590, 11], [380, 584, 18], [405, 589, 12], [430, 586, 15], [560, 590, 12], [640, 585, 16], [662, 590, 11]])
+  const land = '<path d="M-480 598Q-120 590 0 596Q360 584 720 590T1440 588V640H-480Z" fill="url(#scene-field)"/>'
+    + '<path d="M-480 602Q-120 594 0 600Q360 588 720 594T1440 592V640H-480Z" fill="url(#scene-rows)" opacity=".7"/>'
+    + circles(C.far, [[-430, 591, 14], [-404, 587, 18], [-300, 592, 11], [-196, 589, 16], [-172, 593, 11], [-70, 590, 13], [40, 588, 13], [62, 584, 17], [88, 590, 11], [210, 586, 15], [232, 590, 11], [380, 584, 18], [405, 589, 12], [430, 586, 15], [560, 590, 12], [640, 585, 16], [662, 590, 11]])
     + `<g fill="${C.farDark}"><rect x="60" y="590" width="3" height="10"/><rect x="402" y="592" width="3" height="10"/><rect x="638" y="590" width="3" height="10"/></g>`
-    + '<path d="M0 632Q500 618 900 626T1440 618V760H0Z" fill="url(#scene-lawn)"/>';
+    + '<path d="M-480 628Q-200 636 0 632Q500 618 900 626T1440 618V760H-480Z" fill="url(#scene-lawn)"/>';
 
   const trees = `<rect x="1366" y="300" width="30" height="340" fill="${C.bark}"/><path d="M1380 420Q1350 380 1320 372" stroke="${C.bark}" stroke-width="12" fill="none"/>`
     + circles(C.leaf, [[1395, 210, 95], [1310, 300, 72], [1430, 330, 80], [1330, 180, 60]])
@@ -104,7 +105,7 @@ export function heroSceneSvg() {
   const front = `<g fill="${C.leaf}"><path d="M1380 760q10-60 30-80q-6 40-10 80z"/><path d="M1408 760q4-50 26-70q-8 36-12 70z"/></g>`
     + circles(C.sun, [[1396, 706, 7], [1424, 694, 6], [1366, 726, 6]]);
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMax slice">'
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 0 1920 760" preserveAspectRatio="xMaxYMax slice">'
     + defs + sky + land + trees + house + drive + truck + front + '</svg>\n';
 }
 

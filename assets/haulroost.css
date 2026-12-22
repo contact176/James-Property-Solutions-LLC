@@ -162,27 +162,6 @@ nav a,
   background: #235c46;
   transform: translateY(-1px);
 }
-.hero {
-  color: white;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(4, 29, 22, 0.91) 0%,
-      rgba(4, 29, 22, 0.74) 26%,
-      rgba(4, 29, 22, 0.31) 47%,
-      transparent 66%
-    ),
-    url("/assets/haulroost.png") 55% 50% / cover no-repeat,
-    #183e2e;
-}
-.hero .wrap {
-  min-height: clamp(555px, 43.6vw, 720px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 66px 0 74px;
-}
 .eyebrow {
   gap: 8px;
   font-size: 0.875rem;
@@ -191,13 +170,6 @@ nav a,
   text-transform: uppercase;
   color: #39724b;
 }
-.hero .eyebrow {
-  color: white;
-  font-size: 0.875rem;
-  letter-spacing: 0.095em;
-  font-weight: 700;
-}
-.hero svg:not(.call svg),
 h1 span,
 .dark svg,
 .dark .eyebrow {
@@ -209,15 +181,6 @@ h1 {
   font-weight: 900;
   line-height: 0.96;
   margin: 23px 0 24px;
-}
-.hero p {
-  font-size: clamp(1.13rem, 1.38vw, 1.36rem);
-  line-height: 1.53;
-  color: #f4f6f3;
-  width: min(42vw, 515px);
-  font-weight: 475;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
 }
 .actions {
   gap: 30px;
@@ -240,9 +203,6 @@ h1 {
   letter-spacing: -0.018em;
   font-weight: 730;
   width: fit-content;
-}
-.hero .call:hover {
-  color: var(--lime);
 }
 .assure {
   background: var(--mist);
@@ -487,9 +447,6 @@ header .smallOnly {
     margin-right: 10px;
     gap: 20px;
   }
-  .hero {
-    background-position: 57% center;
-  }
   .assure .wrap > div {
     gap: 8px;
   }
@@ -522,16 +479,6 @@ header .smallOnly {
     align-items: flex-start;
     padding: 20px 5% 32px;
     box-shadow: 0 12px 20px #0002;
-  }
-  .hero .wrap {
-    min-height: 505px;
-  }
-  .hero {
-    background-position: 59% center;
-  }
-  .hero p {
-    width: 50vw;
-    font-size: 1.05rem;
   }
   h1 {
     font-size: 4.4rem;
@@ -579,32 +526,9 @@ header .smallOnly {
     padding: 0 12px;
     border-radius: 8px;
   }
-  .hero {
-    background:
-      linear-gradient(
-        0deg,
-        #08271e 0%,
-        #08271e 43%,
-        #08271ec2 57%,
-        transparent 78%
-      ),
-      url("/assets/haulroost-mobile.jpg") 80% top/auto 59% no-repeat,
-      #08271e;
-  }
-  .hero .wrap {
-    padding: clamp(225px, 56vw, 310px) 0 39px;
-    min-height: auto;
-  }
-  .hero .eyebrow {
-    font-size: 0.78rem;
-    letter-spacing: 0.065em;
-  }
   h1 {
     font-size: clamp(3.18rem, 14.7vw, 5rem);
     margin: 16px 0 18px;
-  }
-  .hero p {
-    width: 100%;
   }
   .actions {
     flex-wrap: wrap;
@@ -745,4 +669,40 @@ header .smallOnly {
 /* Above phone size the menu items and the quote button never wrap, at any width. */
 @media (min-width: 641px) {
   nav a, .top { white-space: nowrap; }
+}
+
+/* Illustrated hero (design: docs/superpowers/specs/2026-12-22-illustrated-hero-design.md).
+   A drawn scene fills the section; the left of it is plain sky, so the text sits on light. */
+.top-strip { height: 8px; background: var(--lime); }
+.hero { position: relative; isolation: isolate; overflow: hidden; color: var(--pine); background: #d6ebf3; }
+.hero .scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; }
+.hero .wrap { min-height: clamp(560px, 52.8vw, 760px); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: clamp(48px, 6.4vw, 104px) 0 150px; }
+.hero .eyebrow { gap: 9px; color: var(--pine); font-size: 1.08rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.hero .eyebrow svg { color: #2e7d32; }
+.hero h1 { font-family: "Barlow Condensed", DM, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(3.2rem, 5.6vw, 5.7rem); line-height: 0.96; letter-spacing: 0.002em; margin: 22px 0 24px; color: var(--pine); }
+.hero h1 span { color: #2e7d32; }
+.hero p { width: auto; max-width: min(34em, 42vw); font-size: clamp(1.05rem, 1.3vw, 1.3rem); line-height: 1.55; color: #24453b; font-weight: 475; letter-spacing: -0.01em; text-wrap: pretty; }
+.hero .actions { flex-wrap: wrap; gap: 20px; margin-top: 34px; }
+.quote-cta { min-height: 64px; padding: 0 30px; gap: 10px; color: var(--lime); background: var(--pine); font-size: 1.15rem; font-weight: 800; box-shadow: 0 5px 0 #0a2820; }
+.quote-cta:hover { background: #174d3d; }
+.hero .call { min-height: 64px; padding: 0 26px; gap: 10px; border: 3px solid var(--pine); border-radius: 11px; color: var(--pine); background: rgba(255, 255, 255, 0.78); font-size: 1.15rem; font-weight: 780; }
+.hero .call:hover { background: #fff; }
+.assure { background: var(--pine); border-bottom: 0; color: #fff; }
+.assure .wrap > div + div { border-left-color: rgba(255, 255, 255, 0.2); }
+.assure svg { color: var(--lime); }
+/* Up to small laptops the text comes first and the scene follows, cropped to the house and truck. */
+@media (max-width: 960px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero .wrap { order: 1; min-height: 0; padding: 40px 0 8px; }
+  .hero .scene { order: 2; position: static; z-index: auto; height: auto; aspect-ratio: 16 / 10; }
+  .hero p { max-width: 36em; }
+}
+@media (max-width: 640px) {
+  .hero .wrap { padding-top: 30px; }
+  .hero .eyebrow { font-size: 0.95rem; }
+  .hero h1 { font-size: clamp(2.3rem, 11.4vw, 3.6rem); margin: 16px 0 16px; }
+  .hero p { font-size: 1.03rem; }
+  .hero .actions { width: 100%; gap: 12px; margin-top: 24px; }
+  .quote-cta, .hero .call { width: 100%; min-height: 56px; font-size: 1.05rem; }
+  .hero .scene { aspect-ratio: 1 / 1; }
 }

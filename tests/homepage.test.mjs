@@ -39,7 +39,6 @@ test('homepage retains the confirmed service area, brand, steps and accessible c
   for (const fact of ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']) assert.ok(html.includes(fact));
   assert.ok(contrast(token('pine'), token('lime')) >= 4.5);
   assert.ok(contrast(token('ink'), '#FFFFFF') >= 4.5);
-  assert.match(css, /url\("\/assets\/haulroost.png"\)/);
   const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
   assert.ok(redirects.includes('/desk https://haulroost.peachy-moon-3512.chatgpt.site/desk 302'));
 });
@@ -82,4 +81,19 @@ test('homepage headline font is self-hosted with its licence', async () => {
   assert.match(licence, /SIL Open Font License/);
   const font = await readFile(new URL('../assets/barlow-condensed-bold.ttf', import.meta.url));
   assert.deepEqual([...font.subarray(0, 4)], [0, 1, 0, 0]);
+});
+
+test('illustrated hero: plain headline, lime strip, the two actions and only confirmed trust facts', () => {
+  assert.ok(html.includes('<h1>Junk removal for<br/><span>Indianapolis homes</span></h1>'));
+  assert.doesNotMatch(html, /Junk gone/);
+  assert.ok(html.indexOf('<div class="top-strip"></div>') > 0 && html.indexOf('<div class="top-strip"></div>') < html.indexOf('<header'));
+  const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>', html.indexOf('<section class="hero">')));
+  assert.match(hero, /<a class="btn quote-cta" href="#quote">/);
+  assert.match(hero, /<a class="call" href="tel:\+14634656704">/);
+  const assure = html.slice(html.indexOf('<div class="assure">'), html.indexOf('<section id="services"'));
+  const facts = [...assure.matchAll(/<\/svg>([^<]+)<\/div>/g)].map(([, text]) => text.trim());
+  assert.deepEqual(facts, ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']);
+  assert.doesNotMatch(html, /insured|years of experience|financing/i);
+  assert.match(css, /\.hero h1\s*{[^}]*font-family:\s*"Barlow Condensed",\s*DM,/);
+  assert.match(css, /\.top-strip\s*{[^}]*background:\s*var\(--lime\)/);
 });
