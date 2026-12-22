@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { markSvg, smallMarkSvg, tileSvg, PALETTE } from '../scripts/jps-logo.mjs';
 
 const site = new URL('../', import.meta.url);
+const readText = async (path) => (await readFile(new URL(path, site), 'utf8')).replace(/\r\n/g, '\n');
 const allowed = new Set(['#103C30', '#C1F554', '#8FC21F', '#FFFFFF']);
 const colours = svg => [...svg.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map(([c]) => c.toUpperCase());
 const shapes = svg => (svg.match(/<(path|rect|circle|polyline|polygon|ellipse)\b/g) || []).length;
@@ -44,7 +45,7 @@ test('one-colour version is truly one colour (cut-outs are transparent)', () => 
 });
 
 test('committed logo files match the logo module', async () => {
-  assert.equal(await readFile(new URL('assets/favicon.svg', site), 'utf8'), tileSvg(64));
-  assert.equal(await readFile(new URL('assets/jps-mark.svg', site), 'utf8'), markSvg(onWhite));
-  assert.equal(await readFile(new URL('brand/jps-mark-lime.svg', site), 'utf8'), markSvg({ roof: PALETTE.lime, body: PALETTE.lime, size: 400 }));
+  assert.equal(await readText('assets/favicon.svg'), tileSvg(64));
+  assert.equal(await readText('assets/jps-mark.svg'), markSvg(onWhite));
+  assert.equal(await readText('brand/jps-mark-lime.svg'), markSvg({ roof: PALETTE.lime, body: PALETTE.lime, size: 400 }));
 });
