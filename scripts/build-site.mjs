@@ -62,9 +62,22 @@ const generated = {
     '',
   ].join('\n'),
 };
+const contentVersion = async (url) => createHash('sha256').update(await readFile(url)).digest('hex').slice(0, 10);
+const addVersion = (text, file, version) => text.split(`/${file}"`).join(`/${file}?v=${version}"`);
+// The hero photos are linked from the homepage stylesheet and preloaded by the page. Version both
+// links the same way (a preload is only used when its URL matches), so an edited photo is never
+// hidden behind the 1-day asset cache. The published stylesheet is rewritten before it is hashed.
+let homeCss = await readFile(new URL('assets/haulroost.css', output), 'utf8');
+for (const file of ['assets/haulroost.png', 'assets/haulroost-mobile.jpg']) {
+  const version = await contentVersion(new URL(file, root));
+  homeCss = addVersion(homeCss, file, version);
+  generated['index.html'] = addVersion(generated['index.html'], file, version);
+}
+await writeFile(new URL('assets/haulroost.css', output), homeCss);
 // Code files get a content hash in their links, so a release is not hidden behind the 1-day asset cache.
+// Hash the published copies, so the stylesheet's version also changes when a photo version does.
 for (const file of ['assets/site.css', 'assets/site.js', 'assets/instant-quote.js', 'assets/haulroost.css', 'assets/haulroost.js']) {
-  const version = createHash('sha256').update(await readFile(new URL(file, root))).digest('hex').slice(0, 10);
+  const version = await contentVersion(new URL(file, output));
   for (const page of Object.keys(generated).filter((name) => name.endsWith('.html'))) {
     generated[page] = generated[page].split(`/${file}"`).join(`/${file}?v=${version}"`);
   }

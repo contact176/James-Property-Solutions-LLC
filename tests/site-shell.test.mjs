@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { siteFooter } from '../scripts/site-shell.mjs';
@@ -12,9 +13,14 @@ const home = (await readFile(new URL('index.html', site), 'utf8')).replace(/\r\n
 execFileSync(process.execPath, [fileURLToPath(new URL('scripts/build-site.mjs', site))], { cwd: fileURLToPath(site), stdio: 'pipe' });
 const pages = (await readdir(dist)).filter(file => file.endsWith('.html'));
 
-test('content pages use the business shell and the homepage uses the Haulroost shell', async () => {
-  assert.ok(home.includes('alt=""/>Haulroost</a>'));
-  assert.ok(home.includes('Junk removal by James Property Solutions LLC'));
+test('content pages use the business shell and the homepage uses the Haulroost design under the LLC name', async () => {
+  assert.ok(home.includes('alt=""/>James Property Solutions LLC</a>'));
+  assert.ok(home.includes('<p>Veteran-owned junk removal in Indianapolis</p>'));
+  assert.match(home, /<title>James Property Solutions LLC \|/);
+  // Owner decision 2026-12-21: customers see the LLC name, never "Haulroost" (asset file names excepted).
+  assert.doesNotMatch(home.replace(/\/assets\/haulroost[\w.-]*/g, ''), /haul\s?roost/i);
+  // Team login is bookmarked by the owner, not linked publicly; /desk still redirects.
+  assert.doesNotMatch(home, /href="\/desk"|Team login/);
   for (const file of pages.filter(name => name !== 'index.html')) {
     assert.ok((await read(file)).includes(siteFooter()), file);
   }
@@ -74,14 +80,22 @@ test('security headers are generated and every referenced asset is published', a
 
 test('phones preload the matching small Haulroost hero; desktop preloads the original', async () => {
   const css = await read('assets/haulroost.css');
+  const built = await read('index.html');
   for (const [asset, media] of [['haulroost-mobile.jpg', 'max-width: 640px'], ['haulroost.png', 'min-width: 641px']]) {
     assert.ok(home.includes(`href="/assets/${asset}" media="(${media})" fetchpriority="high"`));
-    assert.ok(css.includes(`url("/assets/${asset}")`));
+    // Published links carry the photo's content hash, and the preload matches the stylesheet URL exactly.
+    const version = createHash('sha256').update(await readFile(new URL(`assets/${asset}`, site))).digest('hex').slice(0, 10);
+    assert.ok(built.includes(`href="/assets/${asset}?v=${version}" media="(${media})" fetchpriority="high"`), asset);
+    assert.ok(css.includes(`url("/assets/${asset}?v=${version}")`), asset);
+    assert.ok(!css.includes(`url("/assets/${asset}")`), asset);
   }
+  // The stylesheet link is versioned from the published (rewritten) copy, so a new photo also renames it.
+  const cssVersion = createHash('sha256').update(await readFile(new URL('assets/haulroost.css', dist))).digest('hex').slice(0, 10);
+  assert.ok(built.includes(`/assets/haulroost.css?v=${cssVersion}"`));
 });
 
 test('logo links use their visible brand name as the accessible name', () => {
   const brands = [...home.matchAll(/<a class="brand" href="\/">(.*?)<\/a>/g)];
   assert.equal(brands.length, 2);
-  for (const [, content] of brands) assert.match(content, /<img [^>]*alt=""\/>Haulroost$/);
+  for (const [, content] of brands) assert.match(content, /<img [^>]*alt=""\/>James Property Solutions LLC$/);
 });

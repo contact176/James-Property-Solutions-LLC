@@ -33,6 +33,9 @@ test('homepage retains the confirmed service area, brand, steps and accessible c
   const order = ['class="hero"', 'class="assure"', 'id="services"', 'id="how"', 'id="area"', 'id="faq"', 'id="quote"'].map(key => html.indexOf(key));
   assert.ok(order.every((v, i) => v > 0 && (!i || v > order[i - 1])));
   for (const step of ['Describe the job', 'Confirm the plan', 'Enjoy the space']) assert.ok(html.includes(`<h3>${step}</h3>`));
+  // The steps describe the same photo-estimate flow as the quote form.
+  assert.ok(html.includes('Get an estimate from your photos in about a minute'));
+  assert.doesNotMatch(html, /reviews your request with you by phone/);
   for (const fact of ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']) assert.ok(html.includes(fact));
   assert.ok(contrast(token('pine'), token('lime')) >= 4.5);
   assert.ok(contrast(token('ink'), '#FFFFFF') >= 4.5);
