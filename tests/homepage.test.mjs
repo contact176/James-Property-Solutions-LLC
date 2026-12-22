@@ -73,3 +73,13 @@ test('menu script opens, closes on link click, and closes on Escape with focus r
   listeners.keydown({ key: 'Escape' });
   assert.equal(menu.hidden, true); assert.equal(toggle.focused, true);
 });
+
+test('homepage headline font is self-hosted with its licence', async () => {
+  const ignore = await readFile(new URL('../dist/.assetsignore', import.meta.url), 'utf8');
+  for (const file of ['assets/barlow-condensed-bold.ttf', 'assets/barlow-condensed-license.txt']) assert.ok(ignore.includes(`!/${file}\n`), file);
+  assert.match(css, /@font-face\s*{[^}]*font-family:\s*"Barlow Condensed";[^}]*src:\s*url\("\/assets\/barlow-condensed-bold\.ttf"\) format\("truetype"\);[^}]*font-display:\s*swap;/);
+  const licence = await readFile(new URL('../assets/barlow-condensed-license.txt', import.meta.url), 'utf8');
+  assert.match(licence, /SIL Open Font License/);
+  const font = await readFile(new URL('../assets/barlow-condensed-bold.ttf', import.meta.url));
+  assert.deepEqual([...font.subarray(0, 4)], [0, 1, 0, 0]);
+});

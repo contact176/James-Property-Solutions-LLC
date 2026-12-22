@@ -14,6 +14,7 @@ const copied = [
   'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
   'assets/haulroost.css', 'assets/haulroost.js', 'assets/jps-mark.svg',
   'assets/haulroost.png', 'assets/haulroost-mobile.jpg', 'assets/haulroost-dm.ttf', 'assets/haulroost-font-license.txt',
+  'assets/barlow-condensed-bold.ttf', 'assets/barlow-condensed-license.txt',
   'assets/site.css', 'assets/site.js', 'assets/instant-quote.js',
   'assets/hero-800.webp', 'assets/hero-1200.webp', 'assets/hero-1448.webp',
   'assets/favicon.svg', 'assets/apple-touch-icon.png', 'assets/logo-512.png', 'assets/og-image.jpg',
