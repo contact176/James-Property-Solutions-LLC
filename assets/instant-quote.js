@@ -53,7 +53,7 @@
         list.appendChild(el('li', {}, [el('span', { text: line.label }), el('span', { text: line.amount })]));
       });
       children.push(list);
-      children.push(el('p', { text: 'Most jobs land in this range. Patrick looks at your photos and texts you the exact price before he schedules. If the items don\'t match your photos, Patrick re-prices before loading anything, and you can say no.' }));
+      children.push(el('p', { text: 'Most jobs land in this range. Patrick looks at your photos and texts you the exact price before he schedules. If the items don\'t match your photos, Patrick re-prices before loading anything, and you can say no with no charge.' }));
       children.push(el('div', { className: 'quote-actions' }, [
         el('a', { className: 'btn btn-primary', href: smsLink(result.sms), 'data-placement': 'quote-book', text: 'Text Patrick to book' }),
         el('a', { className: 'btn btn-outline', href: 'tel:' + PHONE, 'data-placement': 'quote-result-call', text: 'Call (463) 465-6704' })
