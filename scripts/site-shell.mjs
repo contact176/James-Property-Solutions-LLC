@@ -34,7 +34,7 @@ export function siteHeader({ home = false, page = '' } = {}) {
 <header class="header" id="top">
   <div class="wrap nav">
     <a href="/" class="brand">
-      <span class="brand-mark" aria-hidden="true">JPS</span>
+      <img class="brand-mark" src="/assets/favicon.svg" width="46" height="46" alt="">
       <span>
         <strong>James Property Solutions LLC</strong>
         <small>Junk Hauling + Property Cleanouts</small>

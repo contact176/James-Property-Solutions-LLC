@@ -34,7 +34,7 @@ test('every page publishes its stylesheet, navigation, share image and CSP-compa
     const stylesheet = homepage ? 'haulroost' : 'site';
     assert.match(html, new RegExp(`/assets/${stylesheet}\\.css\\?v=[0-9a-f]{10}"`), file);
     assert.match(html, /<script src="\/assets\/site\.js\?v=[0-9a-f]{10}" defer><\/script>/, file);
-    const icon = homepage ? 'haulroost-mark.svg' : 'favicon.svg';
+    const icon = 'favicon.svg';
     const menu = homepage ? 'aria-controls="navigation"' : 'class="menu-toggle"';
     for (const tag of [`<link rel="icon" href="/assets/${icon}"`, menu,
       '<meta property="og:image" content="https://jamespropertysolution.com/assets/og-image.jpg">', 'href="/privacy"']) {
@@ -43,6 +43,23 @@ test('every page publishes its stylesheet, navigation, share image and CSP-compa
     assert.doesNotMatch(html, /<style|style="|<script>|\son[a-z]+="/i);
     for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(match[1]);
   }
+});
+
+test('every page shows the JPS logo: the mark on the homepage, the app tile on content pages', async () => {
+  for (const file of pages) {
+    const html = await read(file);
+    assert.doesNotMatch(html, /haulroost-mark\.svg/, file);
+    if (file === 'index.html') {
+      const marks = [...html.matchAll(/<a class="brand" href="\/"><img src="\/assets\/jps-mark\.svg" width="48" height="48" alt=""\/>/g)];
+      assert.equal(marks.length, 2, 'header and footer');
+    } else {
+      assert.ok(html.includes('<img class="brand-mark" src="/assets/favicon.svg" width="46" height="46" alt="">'), file);
+      assert.doesNotMatch(html, /<span class="brand-mark"[^>]*>JPS<\/span>/, file);
+    }
+  }
+  const ignore = await read('.assetsignore');
+  assert.ok(ignore.includes('!/assets/jps-mark.svg\n'));
+  assert.ok(!ignore.includes('!/assets/haulroost-mark.svg\n'));
 });
 
 test('content pages carry breadcrumbs; service pages carry Service schema and the published starting prices', async () => {

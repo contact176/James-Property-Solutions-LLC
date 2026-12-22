@@ -12,7 +12,7 @@ await mkdir(new URL('assets/', output), { recursive: true });
 // which also keeps stale files from an earlier build out of a deploy.
 const copied = [
   'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
-  'assets/haulroost.css', 'assets/haulroost.js', 'assets/haulroost-mark.svg',
+  'assets/haulroost.css', 'assets/haulroost.js', 'assets/jps-mark.svg',
   'assets/haulroost.png', 'assets/haulroost-mobile.jpg', 'assets/haulroost-dm.ttf', 'assets/haulroost-font-license.txt',
   'assets/site.css', 'assets/site.js', 'assets/instant-quote.js',
   'assets/hero-800.webp', 'assets/hero-1200.webp', 'assets/hero-1448.webp',

@@ -43,13 +43,8 @@ main { flex: 1 0 auto; }
   align-items: center; justify-content: space-between; gap: 18px;
 }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand-mark {
-  width: 46px; height: 46px; border-radius: 13px;
-  background: linear-gradient(140deg, var(--marine), var(--teal));
-  color: var(--white); display: grid; place-items: center;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-weight: 700; font-size: 0.86rem;
-}
+/* The JPS app tile (assets/favicon.svg) carries its own pine background and rounded corners. */
+.brand-mark { width: 46px; height: 46px; display: block; flex: none; }
 .brand strong {
   display: block;
   font-family: system-ui, -apple-system, sans-serif;
