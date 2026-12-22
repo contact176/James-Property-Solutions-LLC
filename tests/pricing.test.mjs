@@ -129,6 +129,30 @@ test('counts are capped so a bad AI answer cannot explode the extras', () => {
   assert.equal(r.status, 'review');
 });
 
+test('item names that are not real categories are ignored, never crash the price', () => {
+  for (const category of ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf']) {
+    const alone = priceQuote(a([{ category, count: 2 }], 0.5, 0.6));
+    assert.equal(alone.status, 'review', category);
+    assert.deepEqual(alone.reasons.includes('no_items'), true, category);
+    const mixed = priceQuote(a([{ category, count: 2 }, { category: 'chair', count: 1 }], 0.05, 0.06));
+    assert.equal(mixed.display, '$89', category);
+  }
+});
+
+test('more than 10 declared special-fee items go to Patrick instead of an instant price', () => {
+  assert.equal(PRICING.maxInstantExtras, 10);
+  const items = [{ category: 'chair', count: 3 }];
+  const ten = priceQuote(a(items, 0.15, 0.2), { extras: { tire: 6, mattress: 4 } });
+  assert.equal(ten.status, 'priced');
+  assert.equal(ten.display, '$230', '$110 quarter load + 6 tires + 4 mattresses');
+  for (const extras of [{ tire: 11 }, { tire: 6, mattress: 5 }, { refrigerant: 20, tire: 20, mattress: 20, screen: 20, stairs: 20 }]) {
+    const r = priceQuote(a(items, 0.15, 0.2), { extras });
+    assert.equal(r.status, 'review', JSON.stringify(extras));
+    assert.deepEqual(r.reasons, ['many_extras']);
+    assert.match(r.message, /Patrick will price/);
+  }
+});
+
 test('every category has a sane load share and known rule', () => {
   for (const [name, info] of Object.entries(CATEGORIES)) {
     assert.ok(info.load >= 0 && info.load <= 1, name);

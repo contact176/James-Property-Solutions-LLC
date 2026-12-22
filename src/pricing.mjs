@@ -16,6 +16,8 @@ export const PRICING = Object.freeze({
   maxInstantLoads: 2,
   // Estimates are rounded up to the next quarter load, ignoring tiny overruns.
   quarterTolerance: 0.15,
+  // More special-fee items than this (all kinds together) go to Patrick instead of an instant price.
+  maxInstantExtras: 10,
   extras: Object.freeze({
     refrigerant: { label: 'Refrigerant removal (fridge, freezer, AC or dehumidifier)', price: 35 },
     tire: { label: 'Tire disposal', price: 10 },
@@ -90,6 +92,7 @@ export const REVIEW_MESSAGES = Object.freeze({
   uncertain: 'The amount is hard to judge from these photos.',
   not_visible: 'Some items aren\'t in the photos.',
   no_items: 'No items to haul were found in the photos.',
+  many_extras: 'That\'s a lot of special items, so Patrick will price the job himself.',
   unavailable: 'The instant price isn\'t available right now.'
 });
 
@@ -140,7 +143,8 @@ export function priceQuote(assessment, declared = {}, pricing = PRICING) {
 
   const items = [];
   for (const raw of Array.isArray(assessment.items) ? assessment.items : []) {
-    const info = CATEGORIES[raw?.category];
+    // Own keys only: names like "constructor" must not reach Object.prototype.
+    const info = Object.hasOwn(CATEGORIES, raw?.category) ? CATEGORIES[raw.category] : undefined;
     const count = clampCount(raw?.count);
     if (!info || !count) continue;
     items.push({ category: raw.category, count, info });
@@ -167,6 +171,8 @@ export function priceQuote(assessment, declared = {}, pricing = PRICING) {
   const lowQ = quartersFor(low, pricing);
   const highQ = quartersFor(high, pricing);
   if (highQ - lowQ > 1) reasons.add('uncertain');
+  const declaredExtras = EXTRA_KEYS.reduce((sum, key) => sum + clampCount(declared.extras?.[key]), 0);
+  if (declaredExtras > pricing.maxInstantExtras) reasons.add('many_extras');
 
   if (reasons.size) return review([...reasons], pricing, { items, itemLoad, low, high });
 

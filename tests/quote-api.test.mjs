@@ -116,6 +116,20 @@ test('declared extras are added to the price', async () => {
   assert.ok(body.lines.some((l) => /Tire disposal × 2/.test(l.label) && l.amount === '$20'));
 });
 
+test('a form with the maximum of every fee is saved for Patrick to price, not priced instantly', async () => {
+  const { env, db, emails } = await makeEnv();
+  const max = { extra_refrigerant: '20', extra_tire: '20', extra_mattress: '20', extra_screen: '20', extra_stairs: '20' };
+  const { res, body } = await run(env, post(form(max)));
+  assert.equal(res.status, 200);
+  assert.equal(body.status, 'review');
+  assert.match(body.message, /Patrick will price/);
+  const row = db.prepare('SELECT status, quote_amount, scope_uncertainty FROM quotes').get();
+  assert.equal(row.status, 'pending_review');
+  assert.equal(row.quote_amount, null);
+  assert.equal(row.scope_uncertainty, 'many_extras');
+  assert.match(emails[0].subject, /^Price needed/);
+});
+
 test('a double submit returns the first answer without a second AI call or record', async () => {
   const { env, db, aiCalls } = await makeEnv();
   const key = crypto.randomUUID();
