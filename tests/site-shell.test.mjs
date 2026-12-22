@@ -72,6 +72,7 @@ test('content pages carry breadcrumbs; service pages carry Service schema and th
   }
   const couches = /Couches, loveseats and sectionals are priced by the space they take/;
   assert.match(await read('pricing-faq.html'), couches);
+  assert.match(await read('furniture-removal.html'), couches);
   assert.match(await read('index.html'), couches);
   assert.doesNotMatch(await read('index.html'), /like a couch, chair or dresser/);
   for (const slug of ['pricing-faq', 'privacy', 'service-area']) assert.match(await read(`${slug}.html`), /"@type": "BreadcrumbList"/);

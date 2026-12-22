@@ -6,7 +6,7 @@ export const contentPages = [
   {
     slug: 'furniture-removal',
     service: 'Furniture removal',
-    price: servicePrice,
+    price: `${servicePrice} Couches, loveseats and sectionals are priced by the space they take.`,
     title: 'Furniture Removal in Indianapolis',
     description: 'Furniture pickup and hauling in Indianapolis and surrounding central Indiana. Send Patrick photos, your ZIP code, and access details for a quote.',
     intro: 'Need a couch, table, dresser, or other bulky furniture removed? Send Patrick photos and a few details so he can confirm the scope and price before scheduling.',
