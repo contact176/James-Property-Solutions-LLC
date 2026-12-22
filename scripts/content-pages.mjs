@@ -1,6 +1,6 @@
 import { origin, headAssets, siteHeader, siteFooter, smsQuote, tel, email } from './site-shell.mjs';
 
-const servicePrice = 'Single items start at $75 and a full 6-foot pickup-truck load is $300. Patrick confirms your exact price from your photos before anything is scheduled.';
+const servicePrice = 'Single items start at $89 and a full 6-foot pickup-truck load is $300. Patrick confirms your exact price from your photos before anything is scheduled.';
 
 export const contentPages = [
   {
@@ -42,10 +42,10 @@ export const contentPages = [
   {
     slug: 'pricing-faq',
     title: 'Junk Removal Pricing and FAQ',
-    description: 'Junk removal prices in Indianapolis: $75 for a single item, $110 to $300 by how much of a 6-foot pickup bed your items fill, plus the few disposal fees and terms.',
+    description: 'Junk removal prices in Indianapolis: $89 for a single item, $110 to $300 by how much of a 6-foot pickup bed your items fill, plus the few disposal fees and terms.',
     intro: 'You pay for the space your items take in Patrick\'s truck. A full load is a 6-foot pickup bed filled level with the top of the sides. Patrick confirms the exact price by text before anything is scheduled.',
     sections: [
-      { id: 'prices', heading: 'Price list', paragraphs: ['Single item: $75. Quarter truckload: $110. Half truckload: $175. Three-quarter truckload: $240. Full truckload: $300. Each additional truckload: $245.', 'A partly full extra load pays its share of $245: $65 for a quarter, $125 for half and $185 for three quarters.', 'Items over 50 lb that must be carried up or down stairs are $30 each. There is no other carrying charge. Jobs larger than two truckloads, estates, and rental turnovers are priced by Patrick from photos or a walk-through.'] },
+      { id: 'prices', heading: 'Price list', paragraphs: ['Single item: $89. Quarter truckload: $110. Half truckload: $175. Three-quarter truckload: $240. Full truckload: $300. Each additional truckload: $245. Couches, loveseats and sectionals are priced by the space they take, not as a single item.', 'A partly full extra load pays its share of $245: $65 for a quarter, $125 for half and $185 for three quarters.', 'Items over 50 lb that must be carried up or down stairs are $30 each. There is no other carrying charge. Jobs larger than two truckloads, estates, and rental turnovers are priced by Patrick from photos or a walk-through.'] },
       { id: 'fees', heading: 'Disposal fees for special items', paragraphs: ['Some items cost extra to dispose of properly: $35 for each fridge, freezer, air conditioner, or dehumidifier (refrigerant removal), $10 per tire, $15 per mattress or box spring, and $20 per TV or computer monitor.', 'Heavy material such as concrete, brick, dirt, gravel, or roofing shingles is priced by weight, because the truck reaches its weight limit long before it is full.'] },
       { heading: 'How do I get a quote?', paragraphs: ['Use the photo form on the homepage for an estimate in about a minute, or text or email photos of everything you want removed, your ZIP code, and any access notes to Patrick. He reviews every request himself, usually replies within 30 to 60 minutes, and confirms the price and pickup plan with you before anything is scheduled.'] },
       { heading: 'How accurate is the online estimate?', paragraphs: ['The online estimate comes from an AI review of your photos and lands in a range for most jobs. If the photos are unclear, show heavy or hazardous material, or show more than two truckloads, Patrick prices the job himself. Either way, he texts you the exact price before scheduling, and any change is agreed by text before work starts, never at your door.'] },

@@ -4,8 +4,8 @@ import { PRICING, CATEGORIES, priceForQuarters, quartersFor, priceQuote, adminLi
 
 const a = (items, min, max, extra = {}) => ({ items, loadEstimate: { min, max }, photoQuality: 'good', allItemsVisible: true, heavyMaterial: false, hazardousMaterial: false, ...extra });
 
-test('approved price table (2026-12-16)', () => {
-  assert.equal(PRICING.singleItem, 75);
+test('approved price table (2026-12-16, single item $89 from 2026-12-22)', () => {
+  assert.equal(PRICING.singleItem, 89);
   assert.deepEqual([1, 2, 3, 4].map((q) => priceForQuarters(q)), [110, 175, 240, 300]);
   assert.deepEqual([5, 6, 7, 8].map((q) => priceForQuarters(q)), [365, 425, 485, 545], 'second load: share of $245, rounded up to $5');
   for (let q = 2; q <= 12; q++) assert.ok(priceForQuarters(q) > priceForQuarters(q - 1), `price rises with size at ${q}`);
@@ -25,15 +25,27 @@ test('quarter rounding forgives tiny overruns but never rounds down a real quart
   assert.equal(describeQuarters(6), '1 truckload and half of another');
 });
 
-test('one couch is a single-item pickup', () => {
-  const r = priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.55));
-  assert.equal(r.status, 'priced');
-  assert.equal(r.display, '$75');
+test('couches are priced by the space they take, never as a single item (owner decision 2026-12-22)', () => {
+  const sofa = priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.45));
+  assert.equal(sofa.status, 'priced');
+  assert.equal(sofa.base.kind, 'space');
+  assert.equal(sofa.display, '$175', 'half of a truckload');
+  assert.equal(priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.55)).display, '$175–$240');
+  assert.equal(priceQuote(a([{ category: 'loveseat', count: 1 }], 0.25, 0.3)).base.kind, 'space');
+  assert.ok(CATEGORIES.sofa.bySpace && CATEGORIES.loveseat.bySpace && CATEGORIES.sectional_sofa.bySpace);
+});
+
+test('one small or medium item that is not a couch is a single-item pickup at $89', () => {
+  for (const category of ['dresser', 'chair', 'washer', 'recliner']) {
+    const r = priceQuote(a([{ category, count: 1 }], CATEGORIES[category].load * 0.9, CATEGORIES[category].load));
+    assert.equal(r.base.kind, 'single', category);
+    assert.equal(r.display, '$89', category);
+  }
 });
 
 test('one fridge the customer told us about: single item plus refrigerant fee', () => {
   const r = priceQuote(a([{ category: 'refrigerator', count: 1 }], 0.25, 0.35), { extras: { refrigerant: 1 } });
-  assert.equal(r.display, '$110');
+  assert.equal(r.display, '$124');
   assert.deepEqual(r.extras.map((e) => [e.key, e.count, e.amount]), [['refrigerant', 1, 35]]);
   assert.deepEqual(r.unconfirmedExtras, []);
 });
@@ -127,14 +139,14 @@ test('every category has a sane load share and known rule', () => {
 
 test('admin line items match the shown price', () => {
   const r = priceQuote(a([{ category: 'refrigerator', count: 1 }], 0.25, 0.35), { extras: { refrigerant: 1 } });
-  assert.deepEqual(adminLineItems(r), [{ item: 'Single item pickup', price: 75 }, { item: 'Refrigerant removal (fridge, freezer, AC or dehumidifier) × 1', price: 35 }]);
+  assert.deepEqual(adminLineItems(r), [{ item: 'Single item pickup', price: 89 }, { item: 'Refrigerant removal (fridge, freezer, AC or dehumidifier) × 1', price: 35 }]);
   assert.deepEqual(adminLineItems({ status: 'review' }), []);
 });
 
 test('stairs fee: $30 per declared item over 50 lb, never guessed from photos', () => {
-  const sofa = priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.45), { extras: { stairs: 1 } });
-  assert.equal(sofa.display, '$105');
-  assert.deepEqual(sofa.extras.map((e) => [e.key, e.count, e.amount]), [['stairs', 1, 30]]);
-  assert.equal(priceQuote(a([{ category: 'sofa', count: 1 }], 0.4, 0.45)).display, '$75', 'no stairs fee unless declared');
+  const washer = priceQuote(a([{ category: 'washer', count: 1 }], 0.15, 0.18), { extras: { stairs: 1 } });
+  assert.equal(washer.display, '$119');
+  assert.deepEqual(washer.extras.map((e) => [e.key, e.count, e.amount]), [['stairs', 1, 30]]);
+  assert.equal(priceQuote(a([{ category: 'washer', count: 1 }], 0.15, 0.18)).display, '$89', 'no stairs fee unless declared');
   assert.equal(priceQuote(a([{ category: 'dresser', count: 2 }], 0.4, 0.5), { extras: { stairs: 2 } }).display, '$235');
 });

@@ -1,12 +1,12 @@
 // Instant-quote pricing for James Property Solutions LLC.
-// Prices approved by Patrick on 2026-12-16. Everything here is plain data so it can be tuned
+// Prices approved by Patrick on 2026-12-16; single item raised to $89 and couches priced by space on 2026-12-22. Everything here is plain data so it can be tuned
 // after real jobs without touching the quote logic.
 
 export const PRICING = Object.freeze({
-  version: 'jps-pricing-2026-12-16b',
+  version: 'jps-pricing-2026-12-22',
   // One "load" is a 6-foot pickup bed filled level with the top of the bed sides.
   loadCubicYards: 2,
-  singleItem: 75,
+  singleItem: 89,
   // A single item larger than this share of a load is priced by space instead.
   singleItemMaxLoad: 0.5,
   quarterPrices: { 1: 110, 2: 175, 3: 240, 4: 300 },
@@ -27,11 +27,12 @@ export const PRICING = Object.freeze({
 });
 
 // Item categories the photo AI may return, with a typical share of one load (assumptions, tunable)
-// and any extra fee or review rule. "review" sends the request to Patrick.
+// and any extra fee or review rule. "review" sends the request to Patrick. "bySpace" items never get the
+// single-item price (owner decision 2026-12-22: couches are priced by the space they take).
 export const CATEGORIES = Object.freeze({
-  sofa: { load: 0.45 },
-  sectional_sofa: { load: 0.9 },
-  loveseat: { load: 0.3 },
+  sofa: { load: 0.45, bySpace: true },
+  sectional_sofa: { load: 0.9, bySpace: true },
+  loveseat: { load: 0.3, bySpace: true },
   recliner: { load: 0.2 },
   chair: { load: 0.06 },
   mattress: { load: 0.15, extra: 'mattress' },
@@ -182,7 +183,7 @@ export function priceQuote(assessment, declared = {}, pricing = PRICING) {
   }
   const extrasTotal = lineExtras.reduce((sum, line) => sum + line.amount, 0);
 
-  const single = itemCount === 1 && items[0].info.load <= pricing.singleItemMaxLoad && highQ <= 3;
+  const single = itemCount === 1 && !items[0].info.bySpace && items[0].info.load <= pricing.singleItemMaxLoad && highQ <= 3;
   let base;
   if (single) {
     base = { kind: 'single', label: 'Single item pickup', low: pricing.singleItem, high: pricing.singleItem, quarters: 1 };

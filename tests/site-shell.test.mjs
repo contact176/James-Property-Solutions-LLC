@@ -67,9 +67,13 @@ test('content pages carry breadcrumbs; service pages carry Service schema and th
     const html = await read(`${slug}.html`);
     assert.match(html, /"@type": "Service"/);
     assert.match(html, /"@id": "https:\/\/jamespropertysolution\.com\/#business"/);
-    assert.match(html, /\$75[\s\S]*\$300/);
+    assert.match(html, /\$89[\s\S]*\$300/);
     assert.doesNotMatch(html, /\$400/);
   }
+  const couches = /Couches, loveseats and sectionals are priced by the space they take/;
+  assert.match(await read('pricing-faq.html'), couches);
+  assert.match(await read('index.html'), couches);
+  assert.doesNotMatch(await read('index.html'), /like a couch, chair or dresser/);
   for (const slug of ['pricing-faq', 'privacy', 'service-area']) assert.match(await read(`${slug}.html`), /"@type": "BreadcrumbList"/);
   assert.match(await read('furniture-removal.html'), /<a href="\/pricing-faq" aria-current="page">|<li aria-current="page">Furniture Removal in Indianapolis<\/li>/);
 });
