@@ -70,6 +70,11 @@ test('content pages carry breadcrumbs; service pages carry Service schema and th
     assert.match(html, /\$89[\s\S]*\$300/);
     assert.doesNotMatch(html, /\$400/);
   }
+  const reprice = /If the items don(?:\\?'|\u2019|&rsquo;|&#39;)t match your photos, Patrick re-prices before loading anything, and you can say no/g;
+  assert.equal((await read('index.html')).match(reprice)?.length, 2, 'homepage price note and pricing list');
+  assert.equal((await read('pricing-faq.html')).match(reprice)?.length, 1, 'pricing FAQ');
+  assert.equal((await read('assets/instant-quote.js')).match(reprice)?.length, 1, 'instant quote result');
+  for (const file of ['index.html', 'pricing-faq.html', 'assets/instant-quote.js']) assert.doesNotMatch(await read(file), /never at your door/, file);
   const couches = /Couches, loveseats and sectionals are priced by the space they take/;
   assert.match(await read('pricing-faq.html'), couches);
   assert.match(await read('furniture-removal.html'), couches);
