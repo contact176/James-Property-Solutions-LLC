@@ -691,9 +691,9 @@ header .smallOnly {
 .assure { background: var(--pine); border-bottom: 0; color: #fff; }
 .assure .wrap > div + div { border-left-color: rgba(255, 255, 255, 0.2); }
 .assure svg { color: var(--lime); }
-/* Up to small laptops the text comes first and the scene follows (narrower than 1151 px, Patrick would
+/* Up to small laptops the text comes first and the scene follows (narrower than 1241 px, Patrick would
    crowd the buttons). Phones get their own 16:10 crop of the scene: Patrick, the truck and the load. */
-@media (max-width: 1150px) {
+@media (max-width: 1240px) {
   .hero { display: flex; flex-direction: column; }
   .hero .wrap { order: 1; min-height: 0; padding: 40px 0 8px; }
   .hero .scene { order: 2; position: static; z-index: auto; }
@@ -708,4 +708,53 @@ header .smallOnly {
   .hero .actions { width: 100%; gap: 12px; margin-top: 24px; }
   .quote-cta, .hero .call { width: 100%; min-height: 56px; font-size: 1.05rem; }
   .hero .scene img { aspect-ratio: 16 / 10; }
+}
+
+/* Hero offer, text button and guarantee */
+.hero .offer { display: block; max-width: min(30em, 44vw); margin: 0 0 12px; font-size: 1.2rem; line-height: 1.4; color: var(--pine); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hero .offer strong { font-weight: 800; }
+.hero .actions { margin-top: 26px; }
+.hero .text-photos { display: none; }
+.hero .guarantee { display: flex; gap: 8px; align-items: flex-start; max-width: min(34em, 42vw); margin: 20px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(255, 255, 255, 0.9); font-size: 0.98rem; font-weight: 600; }
+.hero .guarantee svg { flex: none; margin-top: 2px; color: #2e7d32; }
+
+/* Meet Patrick */
+.meet { background: var(--mist); padding: 64px 0; }
+.meet .wrap { display: flex; align-items: center; gap: 40px; }
+.meet img { flex: none; width: 184px; height: 184px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 0 0 3px var(--lime); }
+.meet h2 { margin: 4px 0 12px; }
+.meet p { max-width: 34em; margin: 0 0 10px; }
+.meet .meet-label { margin: 0; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #397050; }
+.meet a { font-weight: 800; color: var(--pine); text-decoration: underline; }
+
+/* Price cards above the quote form */
+.prices { margin-top: 26px; }
+.prices h3 { margin: 0 0 12px; }
+.prices .price-list { margin: 0; gap: 14px; }
+.prices .price-list > div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.load-prices summary { cursor: pointer; }
+
+@media (max-width: 1240px) {
+  .hero .offer, .hero .guarantee { max-width: 36em; }
+}
+@media (max-width: 640px) {
+  .hero .offer { font-size: 1.08rem; }
+  .hero .actions .quote-cta { flex: 1 0 100%; }
+  .hero .actions .text-photos, .hero .actions .call { flex: 1 1 0; width: auto; min-width: 0; min-height: 56px; padding: 0 10px; white-space: nowrap; font-size: 1rem; }
+  .hero .text-photos { display: flex; align-items: center; justify-content: center; gap: 8px; border: 3px solid var(--pine); border-radius: 11px; color: var(--pine); background: #fff; font-weight: 800; text-decoration: none; }
+  .hero .guarantee { margin-top: 14px; font-size: 0.92rem; }
+  .meet { padding: 44px 0; }
+  .meet .wrap { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .meet img { width: 148px; height: 148px; }
+  .prices .price-list { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prices .price-list > div { padding: 12px; }
+  .prices .price-list dd { font-size: 0.85rem; }
+  .prices .price-list .price { font-size: 1.35rem; }
+}
+
+/* Narrower laptops: draw the scene a little smaller so Patrick stands clear of the hero buttons.
+   The sky above it matches the top of the drawing, so no edge shows. */
+@media (min-width: 1241px) and (max-width: 1599px) {
+  .hero { background: #cfe8f3; }
+  .hero .scene { top: 20%; }
 }

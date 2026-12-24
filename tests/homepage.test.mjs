@@ -36,7 +36,7 @@ test('homepage retains the confirmed service area, brand, steps and accessible c
   // The steps describe the same photo-estimate flow as the quote form.
   assert.ok(html.includes('Get an estimate from your photos in about a minute'));
   assert.doesNotMatch(html, /reviews your request with you by phone/);
-  for (const fact of ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']) assert.ok(html.includes(fact));
+  for (const fact of ['Veteran-owned', 'Price confirmed by text', 'Same-day options', 'Pay when the job is done']) assert.ok(html.includes(fact));
   assert.ok(contrast(token('pine'), token('lime')) >= 4.5);
   assert.ok(contrast(token('ink'), '#FFFFFF') >= 4.5);
   const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
@@ -88,12 +88,60 @@ test('illustrated hero: plain headline, lime strip, the two actions and only con
   assert.doesNotMatch(html, /Junk gone/);
   assert.ok(html.indexOf('<div class="top-strip"></div>') > 0 && html.indexOf('<div class="top-strip"></div>') < html.indexOf('<header'));
   const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>', html.indexOf('<section class="hero">')));
-  assert.match(hero, /<a class="btn quote-cta" href="#quote">/);
+  assert.match(hero, /<a class="btn quote-cta" href="#quote" data-photos>/);
   assert.match(hero, /<a class="call" href="tel:\+14634656704">/);
   const assure = html.slice(html.indexOf('<div class="assure">'), html.indexOf('<section id="services"'));
   const facts = [...assure.matchAll(/<\/svg>([^<]+)<\/div>/g)].map(([, text]) => text.trim());
-  assert.deepEqual(facts, ['Veteran-owned', 'Upfront pricing', 'Same-day options', 'Responsible disposal']);
+  assert.deepEqual(facts, ['Veteran-owned', 'Price confirmed by text', 'Same-day options', 'Pay when the job is done']);
   assert.doesNotMatch(html, /insured|years of experience|financing/i);
   assert.match(css, /\.hero h1\s*{[^}]*font-family:\s*"Barlow Condensed",\s*DM,/);
   assert.match(css, /\.top-strip\s*{[^}]*background:\s*var\(--lime\)/);
+});
+
+const section = (start, end) => html.slice(html.indexOf(start), html.indexOf(end, html.indexOf(start)));
+
+test('hero offers the $89 price, a text-photos button and the no-charge guarantee', () => {
+  const hero = section('<section class="hero">', '</section>');
+  assert.match(hero, /<a class="offer" href="#prices"><strong>Single items from \$89\.<\/strong>/);
+  assert.match(hero, /<a class="text-photos" href="sms:\+14634656704\?&amp;body=[^"]+" data-placement="hero-text">/);
+  assert.match(hero, /<p class="guarantee">[\s\S]*say no, with no charge\./);
+  assert.match(css, /\.hero \.text-photos\s*{\s*display:\s*none/);
+});
+
+test('Meet Patrick shows his photo and only confirmed facts', async () => {
+  const meet = section('<section id="patrick"', '</section>');
+  assert.match(meet, /<img src="\/assets\/patrick\.jpg" width="200" height="200" loading="lazy" alt="Patrick, owner of James Property Solutions LLC">/);
+  assert.match(meet, /veteran-owned, owner-operated/);
+  assert.doesNotMatch(meet, /insured|years|army|navy|marine|air force/i);
+  const photo = await readFile(new URL('../assets/patrick.jpg', import.meta.url));
+  assert.ok(!photo.includes('Exif'), 'no photo metadata (location, device) is published');
+});
+
+test('price cards are visible above the quote form', () => {
+  const at = html.indexOf('<dl class="price-list">');
+  assert.ok(at > html.indexOf('id="quote"') && at < html.indexOf('id="quote-form"'));
+  assert.ok(html.indexOf('id="prices"') < html.indexOf('id="quote-form"'));
+  const before = html.slice(0, at);
+  assert.equal(before.split('<details').length, before.split('</details>').length, 'not hidden in a collapsed section');
+});
+
+test('the photo button opens the picker when the form is ready, and stays a plain link when it is not', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const script = await readFile(new URL('../assets/haulroost.js', import.meta.url), 'utf8');
+  for (const hidden of [false, true]) {
+    let clicked = 0, scrolled = 0, prevented = 0, handler;
+    const input = { click: () => clicked++ };
+    const form = { hidden, scrollIntoView: () => scrolled++ };
+    const link = { addEventListener: (type, fn) => { handler = fn; } };
+    const stub = { classList: { toggle() {}, contains: () => false }, addEventListener() {}, setAttribute() {} };
+    const document = {
+      getElementById: id => ({ navigation: stub, 'quote-form': form, 'q-photos': input }[id]),
+      querySelector: () => stub,
+      querySelectorAll: selector => (selector === '[data-photos]' ? [link] : []),
+      addEventListener() {},
+    };
+    runInNewContext(script, { document });
+    handler({ preventDefault: () => prevented++ });
+    assert.deepEqual([clicked, scrolled, prevented], hidden ? [0, 0, 0] : [1, 1, 1]);
+  }
 });

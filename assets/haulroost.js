@@ -26,3 +26,16 @@ document.querySelectorAll('.service-card').forEach(card => {
     description.value = selectedService;
   });
 });
+
+// "Get my price from photos": open the camera / photo picker right away and bring the form into view.
+// Without a working form (no spam-check key, or a quote already shown) it stays a plain link to #quote.
+document.querySelectorAll('[data-photos]').forEach(link => {
+  link.addEventListener('click', event => {
+    const form = document.getElementById('quote-form');
+    const input = document.getElementById('q-photos');
+    if (!form || !input || form.hidden) return;
+    event.preventDefault();
+    form.scrollIntoView({ block: 'start' });
+    input.click();
+  });
+});
