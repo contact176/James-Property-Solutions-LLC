@@ -12,7 +12,7 @@ await mkdir(new URL('assets/', output), { recursive: true });
 // which also keeps stale files from an earlier build out of a deploy.
 const copied = [
   'robots.txt', 'sitemap.xml', 'jps-hero-truck.jpg',
-  'assets/haulroost.css', 'assets/haulroost.js', 'assets/jps-mark.svg', 'assets/hero-scene.svg',
+  'assets/haulroost.css', 'assets/haulroost.js', 'assets/jps-mark.svg', 'assets/hero-scene.svg', 'assets/hero-scene-phone.svg',
   'assets/haulroost.png', 'assets/haulroost-mobile.jpg', 'assets/haulroost-dm.ttf', 'assets/haulroost-font-license.txt',
   'assets/barlow-condensed-bold.ttf', 'assets/barlow-condensed-license.txt',
   'assets/site.css', 'assets/site.js', 'assets/instant-quote.js',
@@ -76,7 +76,9 @@ for (const file of ['assets/haulroost.png', 'assets/haulroost-mobile.jpg']) {
 }
 await writeFile(new URL('assets/haulroost.css', output), homeCss);
 // The drawn hero scene is linked and preloaded by the homepage; version both links the same way.
-generated['index.html'] = addVersion(generated['index.html'], 'assets/hero-scene.svg', await contentVersion(new URL('assets/hero-scene.svg', root)));
+for (const file of ['assets/hero-scene.svg', 'assets/hero-scene-phone.svg']) {
+  generated['index.html'] = addVersion(generated['index.html'], file, await contentVersion(new URL(file, root)));
+}
 // Code files get a content hash in their links, so a release is not hidden behind the 1-day asset cache.
 // Hash the published copies, so the stylesheet's version also changes when a photo version does.
 for (const file of ['assets/site.css', 'assets/site.js', 'assets/instant-quote.js', 'assets/haulroost.css', 'assets/haulroost.js']) {

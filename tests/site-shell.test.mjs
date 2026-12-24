@@ -108,14 +108,18 @@ test('security headers are generated and every referenced asset is published', a
 test('the hero shows the drawn scene, versioned and preloaded; the old hero photos stay published for cached pages', async () => {
   const css = await read('assets/haulroost.css');
   const built = await read('index.html');
-  const version = createHash('sha256').update(await readFile(new URL('assets/hero-scene.svg', site))).digest('hex').slice(0, 10);
-  assert.ok(built.includes(`<img class="scene" src="/assets/hero-scene.svg?v=${version}" width="1920" height="760" alt="" fetchpriority="high">`));
-  assert.ok(built.includes(`<link rel="preload" as="image" href="/assets/hero-scene.svg?v=${version}" fetchpriority="high">`));
+  const hash = async (file) => createHash('sha256').update(await readFile(new URL(file, site))).digest('hex').slice(0, 10);
+  const version = await hash('assets/hero-scene.svg');
+  const phoneVersion = await hash('assets/hero-scene-phone.svg');
+  // Phones get the tighter 16:10 crop; each screen size preloads only the file it shows.
+  assert.ok(built.includes(`<picture class="scene"><source media="(max-width: 640px)" srcset="/assets/hero-scene-phone.svg?v=${phoneVersion}" width="1600" height="1000"><img src="/assets/hero-scene.svg?v=${version}" width="1920" height="760" alt="" fetchpriority="high"></picture>`));
+  assert.ok(built.includes(`<link rel="preload" as="image" href="/assets/hero-scene.svg?v=${version}" media="(min-width: 641px)" fetchpriority="high">`));
+  assert.ok(built.includes(`<link rel="preload" as="image" href="/assets/hero-scene-phone.svg?v=${phoneVersion}" media="(max-width: 640px)" fetchpriority="high">`));
   assert.doesNotMatch(built, /rel="preload"[^>]*haulroost(-mobile)?\.(png|jpg)/);
   assert.doesNotMatch(css, /haulroost(-mobile)?\.(png|jpg)/);
   for (const photo of ['haulroost.png', 'haulroost-mobile.jpg']) await readFile(new URL(`assets/${photo}`, dist));
   const ignore = await read('.assetsignore');
-  for (const file of ['assets/hero-scene.svg', 'assets/haulroost.png', 'assets/haulroost-mobile.jpg']) assert.ok(ignore.includes(`!/${file}\n`), file);
+  for (const file of ['assets/hero-scene.svg', 'assets/hero-scene-phone.svg', 'assets/haulroost.png', 'assets/haulroost-mobile.jpg']) assert.ok(ignore.includes(`!/${file}\n`), file);
   const cssVersion = createHash('sha256').update(await readFile(new URL('assets/haulroost.css', dist))).digest('hex').slice(0, 10);
   assert.ok(built.includes(`/assets/haulroost.css?v=${cssVersion}"`));
 });
